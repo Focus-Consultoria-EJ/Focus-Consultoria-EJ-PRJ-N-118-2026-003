@@ -94,10 +94,10 @@ export default function Sidebar({ userEmail, onLogout}) {
                     <AdminIcon />
                     <span>Admin</span>
                 </NavLink>
-                <button type="button" className="app-sidebar-logout" onClick={onLogout}>
+                <NavLink to="/" className="app-sidebar-admin">
                     <LogoutIcon />
                     <span>Sair</span>
-                </button>
+                </NavLink>
             </div>
         </aside>
     )
