@@ -8,8 +8,7 @@
 .home-diferenciais {
   width: 100%;
   padding-top: 36px;
-  padding-bottom: 5px;
-  background-color: var(--home-bg, #eef0f3);
+  padding-bottom: 0;
   font-family: 'Poppins', sans-serif;
 }
 
@@ -40,16 +39,15 @@
 
 .home-diferenciais-band {
   width: 100%;
+  margin-right: 0;
+  margin-left: 0;
   padding: clamp(64px, 8vw, 96px) clamp(16px, 4vw, 32px);
   background: linear-gradient(135deg, var(--home-blue, #1870b1) 0%, var(--home-navy-deep, #1f2b57) 100%);
   color: #ffffff;
   clip-path: polygon(
     0 14px, 6% 6px, 11% 18px, 17% 4px, 24% 14px, 30% 2px, 37% 16px, 43% 8px, 50% 20px, 56% 4px,
     63% 14px, 70% 6px, 76% 18px, 83% 4px, 89% 12px, 95% 2px, 100% 14px,
-    100% calc(100% - 12px), 94% calc(100% - 3px), 88% calc(100% - 16px), 81% calc(100% - 5px),
-    74% calc(100% - 14px), 67% calc(100% - 2px), 60% calc(100% - 12px), 53% calc(100% - 4px),
-    46% calc(100% - 18px), 39% calc(100% - 3px), 32% calc(100% - 14px), 25% calc(100% - 6px),
-    18% calc(100% - 16px), 11% calc(100% - 3px), 5% calc(100% - 12px), 0 calc(100% - 5px)
+    100% 100%, 0 100%
   );
 }
 
