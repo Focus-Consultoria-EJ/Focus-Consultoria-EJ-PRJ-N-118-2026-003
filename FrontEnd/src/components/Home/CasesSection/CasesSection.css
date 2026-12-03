@@ -9,7 +9,6 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  /* Sobe sobre o fim da seção anterior para o zigzag encaixar no azul */
   margin-top: -32px;
   padding: 58px 0 0;
   background: linear-gradient(135deg, var(--home-blue, #1870b1) 0%, var(--home-navy-deep, #1f2b57) 100%);

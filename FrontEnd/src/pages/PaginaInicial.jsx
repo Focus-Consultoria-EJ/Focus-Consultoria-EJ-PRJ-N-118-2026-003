@@ -4,6 +4,7 @@ import DiferenciaisSection from '../components/Home/DiferenciaisSection/Diferenc
 import ResultadosSection from '../components/Home/ResultadosSection/ResultadosSection';
 import CasesSection from '../components/Home/CasesSection/CasesSection';
 import CtaSection from '../components/Home/CtaSection/CtaSection';
+import ParceirosSection from '../components/Home/ParceirosSection/ParceirosSection';
 
 import './Styles/PaginaInicial.css';
 
@@ -16,6 +17,7 @@ export default function PaginaInicial() {
       <ResultadosSection />
       <CasesSection />
       <CtaSection />
+      <ParceirosSection />
     </div>
   );
 }
