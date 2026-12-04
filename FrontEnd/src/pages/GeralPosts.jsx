@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { MessageCircle } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import './Styles/GeralPostStyles.css';
 import Sidebar from '../components/Sidebar/Sidebar';
@@ -203,9 +205,19 @@ function Logo() {
                   {filteredPosts.map((post) => (
                     <tr key={post.id}>
                       <td data-label="Título">
-                        <button className="post-title" type="button">
-                          {post.title}
-                        </button>
+                        <div className="posts-title-cell">
+                          <button className="post-title" type="button">
+                            {post.title}
+                          </button>
+                          <Link
+                            to={`/blog`}
+                            className="post-comment-btn"
+                            aria-label={`Ver comentários de ${post.title}`}
+                            title="Comentários"
+                          >
+                            <MessageCircle size={16} aria-hidden="true" />
+                          </Link>
+                        </div>
                       </td>
                       <td data-label="Categoria">
                         <span className="category">{post.category}</span>
