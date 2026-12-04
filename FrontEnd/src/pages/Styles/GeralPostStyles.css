@@ -79,6 +79,43 @@ margin-top: -20px;
   width: 18px;
 }
 
+.posts-page .posts-title-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.posts-page .posts-title-cell .post-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.posts-page .post-comment-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid #252a5a;
+  border-radius: 50%;
+  background: transparent;
+  color: #252a5a;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.posts-page .post-comment-btn:hover {
+  background-color: #252a5a;
+  color: #ffffff;
+}
+
+.posts-page .post-comment-btn:focus-visible {
+  outline: 3px solid #4d75ad;
+  outline-offset: 3px;
+}
+
 .posts-page .search-field {
   position: relative;
   display: block;
