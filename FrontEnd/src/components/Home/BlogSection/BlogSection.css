@@ -1,0 +1,114 @@
+.home-blog,
+.home-blog *,
+.home-blog *::before,
+.home-blog *::after {
+  box-sizing: border-box;
+}
+
+.home-blog {
+  width: 100%;
+  padding: 22px 32px 63px;
+  /* O topo começa no mesmo azul médio do fim de Parceiros e se abre no degradê */
+  background:
+    linear-gradient(180deg, #1c4d84 0%, rgba(28, 77, 132, 0) 160px),
+    linear-gradient(135deg, var(--home-blue, #1870b1) 0%, var(--home-navy-deep, #1f2b57) 100%);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.home-blog-container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.home-blog-title {
+  margin: 0 0 clamp(28px, 4vw, 40px);
+  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  color: #ffffff;
+}
+
+.home-blog-latest {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(16px, 2vw, 20px) clamp(16px, 2vw, 20px) 24px;
+  border-radius: 24px;
+  background-color: var(--home-navy, #232650);
+}
+
+.home-blog-latest-label {
+  margin: 0;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
+}
+
+.home-blog-latest-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  border-radius: 16px;
+  object-fit: cover;
+  background-color: #1a3d73;
+}
+
+.home-blog-latest-title {
+  max-width: 45ch;
+  margin: 0;
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.home-blog-latest-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.home-blog-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--home-accent, #0486d3);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.home-blog-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.home-blog-link:hover {
+  color: var(--home-bg, #eef0f3);
+}
+
+.home-blog-link:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}

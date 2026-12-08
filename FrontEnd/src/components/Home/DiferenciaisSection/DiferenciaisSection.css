@@ -1,0 +1,91 @@
+.home-diferenciais,
+.home-diferenciais *,
+.home-diferenciais *::before,
+.home-diferenciais *::after {
+  box-sizing: border-box;
+}
+
+.home-diferenciais {
+  width: 100%;
+  padding-top: 36px;
+  padding-bottom: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.home-diferenciais-title {
+  display: block;
+  margin: 0 auto clamp(24px, 4vw, 40px);
+  padding: 0 clamp(16px, 4vw, 32px);
+  color: var(--home-navy, #232650);
+  font-size: clamp(1.35rem, 0.9rem + 2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.home-diferenciais-title-logo {
+  display: inline-block;
+  height: 0.85em;
+  width: auto;
+  max-width: 70vw;
+  vertical-align: -0.2em;
+  margin: 0 0.2em;
+}
+
+.home-diferenciais-title-mark {
+  font-size: 1.35em;
+  line-height: 1;
+}
+
+.home-diferenciais-band {
+  width: 100%;
+  margin-right: 0;
+  margin-left: 0;
+  padding: clamp(64px, 8vw, 96px) clamp(16px, 4vw, 32px);
+  background: linear-gradient(135deg, var(--home-blue, #1870b1) 0%, var(--home-navy-deep, #1f2b57) 100%);
+  color: #ffffff;
+  clip-path: polygon(
+    0 14px, 6% 6px, 11% 18px, 17% 4px, 24% 14px, 30% 2px, 37% 16px, 43% 8px, 50% 20px, 56% 4px,
+    63% 14px, 70% 6px, 76% 18px, 83% 4px, 89% 12px, 95% 2px, 100% 14px,
+    100% 100%, 0 100%
+  );
+}
+
+.home-diferenciais-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 48px) clamp(32px, 5vw, 64px);
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.home-diferenciais-item {
+  padding-left: 16px;
+  border-left: 3px solid #ffffff;
+}
+
+.home-diferenciais-item-title {
+  margin: 0;
+  font-size: clamp(1.1rem, 0.9rem + 0.9vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.home-diferenciais-item-text {
+  max-width: 48ch;
+  margin: 12px 0 0;
+  font-size: clamp(0.9rem, 0.85rem + 0.2vw, 1rem);
+  font-weight: 500;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 767px) {
+  .home-diferenciais-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
