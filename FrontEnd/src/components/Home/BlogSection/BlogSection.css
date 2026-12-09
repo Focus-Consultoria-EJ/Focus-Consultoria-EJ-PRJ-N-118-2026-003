@@ -153,3 +153,59 @@
     aspect-ratio: 16 / 9;
   }
 }
+
+/* =========================================
+   CATEGORIAS DO ARTIGO
+   ========================================= */
+
+.home-blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.home-blog-tag {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.home-blog-latest-title {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ESTADOS DE CARREGAMENTO, ERRO E LISTA VAZIA
+   ========================================= */
+
+.home-blog-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 220px;
+  padding: 32px;
+
+  color: #ffffff;
+  text-align: center;
+
+  background: linear-gradient(
+    115deg,
+    rgba(9, 13, 38, 0.94) 0%,
+    rgba(15, 22, 56, 0.88) 60%,
+    rgba(22, 48, 108, 0.78) 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--raio-grande);
+
+  box-shadow: 0 24px 60px rgba(7, 11, 32, 0.32);
+}
+
+.home-blog-feedback p {
+  margin: 0;
+  line-height: 1.6;
+}

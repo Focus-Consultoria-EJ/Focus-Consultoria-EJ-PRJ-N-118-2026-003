@@ -35,16 +35,28 @@ h1{
   background-attachment: fixed;
 }
 
-.selected-button{
+.admin-page .select-buttons .selected-button {
     width: 100%;
-    background-color: #e0e0e0;
+    background: #ffffff;
     color: var(--secondary-color);
+    transition: all 0.3s ease;
 }
 
-.selected-button.active {
-    background-color: var(--primary-color);
-    color: white
+.admin-page .select-buttons .selected-button.active {
+    background: #23234f;
+    color: #ffffff;
+    border: 1px solid #23234f;
 }
+
+.admin-page .select-buttons .selected-button:not(.active):hover {
+    background: #eef2f5;
+}
+
+.admin-page .select-buttons .selected-button.active:hover {
+    background: #1b1b40;
+    color: #ffffff;
+}
+
 .select-buttons{
     display: flex;
 }
