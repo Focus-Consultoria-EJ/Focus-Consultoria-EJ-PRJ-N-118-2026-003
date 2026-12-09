@@ -1,0 +1,113 @@
+/* ==========================================================
+   DIFERENCIAIS — painel claro com 4 cartões numerados
+   (mesmo visual do "Por que escolher a Expand Jr." em Quem Somos)
+   ========================================================== */
+
+.home-diferenciais {
+  width: var(--home-largura);
+  margin: var(--home-espaco) auto 0;
+  padding: clamp(24px, 4vw, 52px);
+  background: var(--fundo-claro);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-hover);
+}
+
+.home-page .home-diferenciais-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 0 auto clamp(22px, 3.5vw, 36px);
+  color: var(--navy-escuro);
+  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.home-diferenciais-title-logo {
+  display: inline-block;
+  width: auto;
+  height: clamp(1.4rem, 3.2vw, 2.2rem);
+  max-width: 70vw;
+}
+
+.home-page .home-diferenciais-title-mark {
+  margin-left: -8px;
+  color: var(--azul);
+  font-size: 1em;
+  line-height: 1;
+}
+
+.home-diferenciais-band {
+  width: 100%;
+}
+
+.home-diferenciais-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: diferencial;
+}
+
+.home-diferenciais-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 230px;
+  padding: 30px clamp(20px, 2.6vw, 30px) 28px;
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--azul);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-diferenciais-item::before {
+  counter-increment: diferencial;
+  content: '0' counter(diferencial);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--azul);
+}
+
+.home-diferenciais-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+.home-page .home-diferenciais-item-title {
+  color: var(--navy-escuro);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.home-page .home-diferenciais-item-text {
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 700px) {
+  .home-diferenciais {
+    border-radius: var(--raio);
+  }
+
+  .home-diferenciais-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-diferenciais-item {
+    min-height: 0;
+  }
+}

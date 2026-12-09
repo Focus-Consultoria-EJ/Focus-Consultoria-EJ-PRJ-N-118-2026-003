@@ -1,6 +1,6 @@
-
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { MessageCircle } from 'lucide-react';
 
 import './Styles/GeralPostStyles.css';
 
@@ -39,7 +39,13 @@ function normalizarStatus(status) {
 }
 
 function formatarPost(post) {
-  const data = post.dataEdicao || post.dataPublicacao;
+  const status = normalizarStatus(post.status);
+  const agendado = status === 'Agendado';
+
+  const data = agendado
+    ? post.dataPublicacao
+    : post.dataEdicao || post.dataPublicacao;
+
   const dataFormatada = data ? new Date(data) : null;
 
   const dataValida =
@@ -59,12 +65,20 @@ function formatarPost(post) {
     title: post.titulo,
     author: post.autor || 'Não informado',
     category: categoriaFormatada,
-    status: normalizarStatus(post.status),
+    status,
     date: {
-      label: post.dataEdicao ? 'Modificado' : 'Publicado',
+      label: agendado
+        ? 'Agendado'
+        : post.dataEdicao
+          ? 'Modificado'
+          : status === 'Publicado'
+            ? 'Publicado'
+            : 'Modificado',
+
       day: dataValida
         ? dataFormatada.toLocaleDateString('pt-BR')
         : '-',
+
       time: dataValida
         ? dataFormatada.toLocaleTimeString('pt-BR', {
             hour: '2-digit',
@@ -353,20 +367,39 @@ function GeralPost() {
                   {filteredPosts.map((post) => (
                     <tr key={post.id}>
                       <td data-label="Título">
-                        <button
-                          className="post-title"
-                          type="button"
-                          onClick={() =>
-                            navigate(
-                              `/editar-post/${post.id}`
-                            )
-                          }
-                          disabled={
-                            excluindoId === post.id
-                          }
-                        >
-                          {post.title}
-                        </button>
+                        <div className="posts-title-cell">
+                          <button
+                            className="post-title"
+                            type="button"
+                            onClick={() =>
+                              navigate(
+                                `/editar-post/${post.id}`
+                              )
+                            }
+                            disabled={
+                              excluindoId === post.id
+                            }
+                          >
+                            {post.title}
+                          </button>
+
+                          {/* Botão de comentários */}
+                          <button
+                            type="button"
+                            className="post-comment-btn"
+                            aria-label={`Moderar comentários de ${post.title}`}
+                            title="Moderar comentários"
+                            onClick={() =>
+                              navigate(`/geral-posts/${post.id}/comentarios`)
+                            }
+                            disabled={excluindoId !== null}
+                          >
+                            <MessageCircle
+                              size={16}
+                              aria-hidden="true"
+                            />
+                          </button>
+                        </div>
                       </td>
 
                       <td data-label="Autor">
@@ -440,6 +473,7 @@ function GeralPost() {
         </section>
       </main>
 
+      {/* ===== MODAL DE EXCLUSÃO ===== */}
       {postParaExcluir && (
         <div
           className="posts-modal-overlay"

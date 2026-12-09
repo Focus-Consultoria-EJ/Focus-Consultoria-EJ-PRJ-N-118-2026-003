@@ -1,0 +1,195 @@
+/* ==========================================================
+   CASES — depoimento em painel claro (foto grande + texto
+   justificado), setas de vidro nas laterais
+   ========================================================== */
+
+.home-cases {
+  width: 100%;
+  padding-top: var(--home-espaco);
+}
+
+.home-page .home-cases-title {
+  width: var(--home-largura);
+  margin: 0 auto clamp(18px, 3vw, 28px);
+  color: #ffffff;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.home-cases-band {
+  width: var(--home-largura);
+  margin-inline: auto;
+}
+
+.home-cases-carousel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'prev stage next';
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 28px);
+  width: 100%;
+}
+
+.home-cases-stage {
+  grid-area: stage;
+  min-width: 0;
+}
+
+.home-cases-slide {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  margin: 0;
+  padding: clamp(26px, 4vw, 48px);
+  background: var(--fundo-claro);
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--azul);
+  border-radius: var(--raio-grande);
+  box-shadow: 0 24px 60px rgba(7, 11, 32, 0.32);
+  animation: home-cases-fade 0.35s ease;
+}
+
+.home-cases-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 280px;
+}
+
+.home-cases-photo {
+  display: block;
+  width: clamp(190px, 22vw, 260px);
+  height: clamp(190px, 22vw, 260px);
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--azul);
+  box-shadow: 0 12px 30px rgba(15, 22, 56, 0.28);
+}
+
+.home-page .home-cases-name {
+  color: var(--navy-escuro);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 800;
+  text-align: center;
+}
+
+.home-cases-quote {
+  margin: 0;
+}
+
+.home-page .home-cases-text {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--texto-suave);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.home-page .home-cases-strong {
+  font-weight: 700;
+  color: var(--navy-escuro);
+}
+
+/* ---------- setas (vidro) ---------- */
+
+.home-page .home-cases-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.home-page .home-cases-arrow:hover:not(:disabled) {
+  background: var(--azul);
+  border-color: var(--azul);
+}
+
+.home-page .home-cases-arrow:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.home-page .home-cases-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.home-page .home-cases-arrow:focus-visible {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 3px;
+}
+
+.home-cases-arrow-prev {
+  grid-area: prev;
+}
+
+.home-cases-arrow-next {
+  grid-area: next;
+}
+
+.home-cases-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes home-cases-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-cases-carousel {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'stage stage stage'
+      'prev . next';
+    row-gap: 20px;
+  }
+
+  .home-cases-slide {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    border-radius: var(--raio);
+  }
+
+  .home-cases-photo {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-cases-slide {
+    animation: none;
+  }
+}

@@ -1,50 +1,61 @@
 import './Header.css';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import logoExpand from '../../assets/ExpandBranco.png';
 
 export function Header({ transparente = false }) {
   const [menuAberto, setMenuAberto] = useState(false);
+  const [rolou, setRolou] = useState(false);
 
   const fecharMenu = () => setMenuAberto(false);
 
-  return (
-    <header className={`header ${transparente ? 'header-transparente' : 'header-solido'}`}>
-      <div className="header-container">
-        <Link
-          className="header-logo"
-          to="/"
-          aria-label="Expand Jr. - início"
-          onClick={fecharMenu}
-        >
-          <img src={logoExpand} alt="Expand Jr." />
-        </Link>
-        <button
-          className="header-menu-toggle"
-          type="button"
-          aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
-          aria-expanded={menuAberto}
-          aria-controls="header-navigation"
-          onClick={() => setMenuAberto((aberto) => !aberto)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-        <nav
-          id="header-navigation"
-          className={`header-nav${menuAberto ? ' header-nav-open' : ''}`}
-          aria-label="Navegação principal"
-        >
-          <NavLink to="/" end onClick={fecharMenu}>Início</NavLink>
-          <NavLink to="/quem-somos" onClick={fecharMenu}>Quem Somos</NavLink>
-          <NavLink to="/solucoes" onClick={fecharMenu}>Soluções</NavLink>
-          <NavLink to="/blog" onClick={fecharMenu}>Blog</NavLink>
-          <NavLink to="/contato" onClick={fecharMenu}>Contato</NavLink>
-        </nav>
-      </div>
+  useEffect(() => {
+    const aoRolar = () => setRolou(window.scrollY > 20);
+    aoRolar();
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    return () => window.removeEventListener('scroll', aoRolar);
+  }, []);
 
-      <div className="header-line" />
-    </header>
+  const solido = !transparente || rolou || menuAberto;
+
+  return (
+    <>
+      <header className={`header ${solido ? 'header-solido' : 'header-transparente'}`}>
+        <div className="header-container">
+          <Link className="header-logo" to="/" aria-label="Expand Jr. - início" onClick={fecharMenu}>
+            <img src={logoExpand} alt="Expand Jr." />
+          </Link>
+
+          <button
+            className="header-menu-toggle"
+            type="button"
+            aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuAberto}
+            aria-controls="header-navigation"
+            onClick={() => setMenuAberto((aberto) => !aberto)}
+          >
+            <span /><span /><span />
+          </button>
+
+          <nav
+            id="header-navigation"
+            className={`header-nav${menuAberto ? ' header-nav-open' : ''}`}
+            aria-label="Navegação principal"
+          >
+            <div className="header-links">
+              <NavLink to="/" end onClick={fecharMenu}>Início</NavLink>
+              <NavLink to="/quem-somos" onClick={fecharMenu}>Quem Somos</NavLink>
+              <NavLink to="/solucoes" onClick={fecharMenu}>Soluções</NavLink>
+              <NavLink to="/blog" onClick={fecharMenu}>Blog</NavLink>
+            </div>
+            <NavLink className="header-cta" to="/contato" onClick={fecharMenu}>Contato</NavLink>
+          </nav>
+        </div>
+        <div className="header-line" />
+      </header>
+
+      {/* evita que o header fixo cubra o início das páginas sem transparência */}
+      {!transparente && <div className="header-espaco" />}
+    </>
   );
 }
