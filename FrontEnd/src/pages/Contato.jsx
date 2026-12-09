@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { enviarContato } from '../services/ContatoService.js';
 import FundoAnimado from '../components/FundoAnimado/FundoAnimado';
+import fotoContato from '../assets/contato/contato-foto.webp';
 
 import './Styles/Tema.css';
 import './Styles/ContatoStyles.css';
@@ -192,6 +193,18 @@ function Contato() {
           </button>
 
         </form>
+
+        {/* ===== FOTO (recortada, sem fundo) ===== */}
+        <img
+          className="contato-foto site-anima"
+          style={{ '--i': 3 }}
+          src={fotoContato}
+          alt="Membro da Expand Jr. sorrindo e segurando o panda, mascote da empresa"
+          width="727"
+          height="947"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     </main>
   );

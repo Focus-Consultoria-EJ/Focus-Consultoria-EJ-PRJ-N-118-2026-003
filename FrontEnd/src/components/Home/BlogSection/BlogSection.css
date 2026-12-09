@@ -5,6 +5,8 @@
 .home-blog {
   width: 100%;
   padding-top: var(--home-espaco);
+  /* afasta o card do rodapé */
+  padding-bottom: var(--home-espaco);
 }
 
 .home-blog-container {
