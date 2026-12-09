@@ -1,180 +1,147 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap');
-@import './index.css';
+/* ==========================================================
+   CONTATO — usa o tema compartilhado (Tema.css)
+   ========================================================== */
 
-.container {
-  position: relative;
-  display: flex;
-  min-height: 100vh;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 0px;
-  padding: 90px 20px 20px; 
-  color: var(--secondary-color);
-}
-.container h1 {
-  color: var(--primary-color);
-  font-size: 50px;
-  font-weight: 700;
-}
-
-.container p {
-  color: #718096;
-  font-size: 18px;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.form-box {
-  background-color: white;
-  border-radius: 10px;
+.contato-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 20px;
-  width: 100%;
-  max-width: 700px; 
-  gap: 20px;
-  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(16px, 3vw, 32px);
+  align-items: start;
+  padding-block: clamp(20px, 4vw, 48px) clamp(48px, 8vw, 96px);
 }
 
-.input-group {
-  display: flex;
-  flex-direction: column;
-  border-radius: 10px;
-  gap: 5px;
-  color: var(--secondary-color);
-  font-weight: bold;
+/* a chamada acompanha a rolagem ao lado do formulário */
+.contato-intro {
+  position: sticky;
+  top: 104px;
 }
 
-.input-group label {
-  color: var(--primary-color);
-  font-weight: 600;
+/* ---------- FORMULÁRIO ---------- */
+
+.contato-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: clamp(20px, 3.5vw, 40px);
+  background: var(--branco);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-hover);
 }
 
-.input-group input,
-.input-group textarea {
-  background-color: var(--bg);
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #e0e0e0;
-  font-size: 16px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.input-group input::placeholder,
-.input-group textarea::placeholder {
-  color: #4a505885;
-}
-
-.input-group textarea {
-  border-radius: 10px;
-  resize: none;
-}
-
-.full {
+.contato-cheio {
   grid-column: 1 / -1;
 }
 
-.btn-primary {
-  background-color: var(--primary-color);
-  color: white;
-  padding: 12px;
-  border-radius: 50px;
-  cursor: pointer;
-  border: none;
-  font-size: 16px;
-  font-weight: bold;
-  transition: all 0.3s ease;
-  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+.contato-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
 }
 
-.btn-primary.full {
-  justify-self: center;
-  padding: 12px 24px;
+.contato-campo label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy-escuro);
 }
 
-.btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.5);
+.contato-campo input,
+.contato-campo textarea {
+  width: 100%;
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 1rem; /* 16px evita o zoom automático no iPhone */
+  line-height: 1.4;
+  color: var(--texto);
+  background: #f6f9fd;
+  border: 1.5px solid var(--borda);
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
-@media (max-width: 768px) {
-  .container h1 {
-    font-size: 42px;
-  }
-  .input-group input::placeholder,
-  .input-group textarea::placeholder {
-  font-size: 14px;
- }
+.contato-campo textarea {
+  min-height: 140px;
+  resize: vertical;
 }
 
-@media (max-width: 480px) {
+.contato-campo input::placeholder,
+.contato-campo textarea::placeholder {
+  color: #8a93ad;
+}
 
-  .container {
-    padding: 70px 16px 16px;
-  }
+.contato-campo input:focus,
+.contato-campo textarea:focus {
+  outline: none;
+  background: var(--branco);
+  border-color: var(--azul);
+  box-shadow: 0 0 0 4px rgba(10, 132, 214, 0.18);
+}
 
-  .container h1 {
-    font-size: 32px;
-  }
+.contato-campo input:disabled,
+.contato-campo textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
 
-  .form-box {
-    padding: 16px;
-    border-radius: 24px;
+.contato-campo input:user-invalid,
+.contato-campo textarea:user-invalid {
+  border-color: #e5484d;
+}
+
+.campo-obrigatorio {
+  color: #e5484d;
+}
+
+.contato-aviso-obrigatorio {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- AVISOS ---------- */
+
+.contato-sucesso,
+.contato-erro {
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.contato-sucesso {
+  color: #14633a;
+  background: #e7f8ee;
+  border: 1px solid #b6e8cb;
+}
+
+.contato-erro {
+  color: #9b1c1c;
+  background: #fdecec;
+  border: 1px solid #f5b8b8;
+}
+
+.contato-form .site-botao {
+  width: 100%;
+}
+
+/* ==========================================================
+   RESPONSIVIDADE
+   ========================================================== */
+
+@media (max-width: 900px) {
+  .contato-layout {
     grid-template-columns: 1fr;
   }
-  .input-group input::placeholder,
-  .input-group textarea::placeholder {
-  font-size: 14px;
+
+  .contato-intro {
+    position: static;
   }
 }
 
-@media (max-width: 350px) {
-    .container h1 {
-    font-size: 25px;
+@media (max-width: 640px) {
+  .contato-form {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    border-radius: var(--raio);
   }
-
-}
-
-
-.form-box .campo-obrigatorio {
-  color: #dc2626;
-  font-weight: 700;
-  margin-left: 2px;
-}
-
-.form-box .contato-aviso-obrigatorio {
-  font-size: 13px;
-  color: #6b7280;
-  margin: 0;
-}
-
-.form-box .contato-sucesso {
-  background-color: #dcfce7;
-  color: #166534;
-  border: 1px solid #86efac;
-  padding: 12px 16px;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-.form-box .contato-erro {
-  background-color: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fca5a5;
-  padding: 12px 16px;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-.form-box .btn-primary:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.form-box input:disabled,
-.form-box textarea:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
 }

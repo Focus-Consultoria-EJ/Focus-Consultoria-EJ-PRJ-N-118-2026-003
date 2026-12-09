@@ -1,132 +1,93 @@
+import './Styles/Tema.css';
 import './Styles/QuemSomos.css';
+import FundoAnimado from '../components/FundoAnimado/FundoAnimado';
 import ExpandAzul from "../assets/logos/ExpandAzul.png";
 import LogoNova from "../assets/logos/LogoNova.png";
 import calendarIcon from "../assets/icons/calendar.svg";
 import clockIcon from "../assets/icons/clock.svg";
-import graduationIcon from "../assets/icons/graduationCap.svg"; 
+import graduationIcon from "../assets/icons/graduationCap.svg";
 import inspectionIcon from "../assets/icons/inspection.svg";
 import groupIcon from "../assets/icons/group.svg";
 import clipBoardIcon from "../assets/icons/clipboard.svg";
-import caseSucesso1 from "../assets/imagens/17transp.png";
-import caseSucesso2 from "../assets/imagens/18transp.png";
-import caseSucesso3 from "../assets/imagens/19transp.png";
-
-import { useRef, useState } from 'react';
+import fotoMariana from "../assets/cases/mariana.jpg";
+import fotoAndre from "../assets/cases/andre.jpg";
+import fotoEduardo from "../assets/cases/eduardo.jpg";
+import imagemQS from "../assets/imagens/fotoQS.webp";
+import DepoimentoCard from '../components/DepoimentoCard/DepoimentoCard';
 
 export const QuemSomos = () => {
-  const resultadosRef = useRef(null);
-  const casesRef = useRef(null);
-  const parceirosRef = useRef(null);
-  const [ordemParceiros, setOrdemParceiros] = useState(0);
-
-  const moverResultados = (direcao) => {
-    if (!resultadosRef.current) return;
-
-    resultadosRef.current.scrollBy({
-      left: resultadosRef.current.clientWidth * 0.8 * direcao,
-      behavior: 'smooth',
-    });
-  };
-  const moverCases = (direcao) => {
-    const trilho = casesRef.current;
-
-    if (!trilho) return;
-
-    const primeiroCard = trilho.querySelector('.cases-sucesso-item');
-
-    if (!primeiroCard) return;
-
-    const larguraCard = primeiroCard.getBoundingClientRect().width;
-    const espacamento = 24;
-
-    trilho.scrollBy({
-      left: (larguraCard + espacamento) * direcao,
-      behavior: 'smooth',
-    });
-  };
-  const moverParceiros = (direcao) => {
-    const trilho = parceirosRef.current;
-
-    if (!trilho) return;
-
-    if (trilho.scrollWidth <= trilho.clientWidth) {
-      setOrdemParceiros((atual) => (atual + direcao + 3) % 3);
-      return;
-    }
-
-    trilho.scrollTo({
-      left: trilho.scrollLeft + trilho.clientWidth * 0.8 * direcao,
-      behavior: 'instant',
-    });
-  };
-
   return (
-    <section className="quem-somos-section">
-      <div className="quem-somos-content">
-        <div className="quem-somos-texto">
-          <span className="quem-somos-selo">
-            EXPAND JR. · UFRJ
-          </span>
-          <h1>QUEM SOMOS</h1>
-          <p>
-            Somos a Empresa Júnior de Relações Internacionais da UFRJ. Há mais de 10 anos ajudamos
-            empresas brasileiras a expandir seus horizontes com estudos de mercado, planejamento
-            logístico e análise burocrática — sempre com rigor técnico e preços acessíveis.
-          </p>
-          </div>
-          <div className="quem-somos-foto">
-            <img src={LogoNova} alt="Equipe da Expand Jr." className="quem-somos-imagem">
-            </img>
-          </div>
-        
-      </div>
+    <main className="pagina-site quem-somos-page">
+      <FundoAnimado />
 
-      <section className="porque-section" aria-labelledby="porque-titulo">
-        <div className="porque-titulo-container">
-          <h2 className="texto-pergunta" id="porque-titulo">Por que escolher a</h2>
-          <img src={ExpandAzul} alt="Expand Jr." width="220" />
-          <h2 className="interrogacao" aria-hidden="true">?</h2>
+      {/* ===== HERO ===== */}
+      <header className="site-hero">
+        <div className="site-wrap">
+          <div className="site-painel quem-somos-hero site-anima">
+            <div className="quem-somos-texto">
+              <span className="site-eyebrow quem-somos-selo">
+                EXPAND JR. · UFRJ
+              </span>
+              <h1>
+                Quem <span className="site-realce">somos</span>
+              </h1>
+              <p className="site-lead">
+                Somos a Empresa Júnior de Relações Internacionais da UFRJ. Há mais de 10 anos ajudamos
+                empresas brasileiras a expandir seus horizontes com estudos de mercado, planejamento
+                logístico e análise burocrática — sempre com rigor técnico e preços acessíveis.
+              </p>
+            </div>
+
+            <img src={imagemQS} alt="Integrante da Expand Jr." className="quem-somos-imagem" />
+          </div>
         </div>
+      </header>
 
-        <div className="porque-escolher-content">
-          <div className="cards-grid">
-            <div className="card-item">
-              <h3>Formação em Relações Internacionais aplicada</h3>
-              <p>Equipe formada por estudantes de RI da UFRJ, unindo teoria sólida à execução prática de consultoria.</p>
+      {/* ===== POR QUE ESCOLHER ===== */}
+      <section className="site-section porque-section" aria-labelledby="porque-titulo">
+        <div className="site-wrap">
+          <div className="porque-painel">
+            <div className="porque-titulo-container">
+              <h2 className="texto-pergunta" id="porque-titulo">Por que escolher a</h2>
+              <img src={ExpandAzul} alt="Expand Jr." width="220" />
+              <h2 className="interrogacao" aria-hidden="true">?</h2>
             </div>
 
-            <div className="card-item">
-              <h3>Análise estratégica com visão internacional</h3>
-              <p>Pesquisa, conjuntura e cenários globais transformados em estratégia alinhada à realidade do cliente.</p>
-            </div>
+            <div className="porque-escolher-content">
+              <div className="cards-grid">
+                <div className="card-item">
+                  <h3>Formação em Relações Internacionais aplicada</h3>
+                  <p>Equipe formada por estudantes de RI da UFRJ, unindo teoria sólida à execução prática de consultoria.</p>
+                </div>
 
-            <div className="card-item">
-              <h3>Transparência e compromisso técnico</h3>
-              <p>Atuação ética, processos claros e entregas responsáveis garantem confiança e segurança.</p>
-            </div>
+                <div className="card-item">
+                  <h3>Análise estratégica com visão internacional</h3>
+                  <p>Pesquisa, conjuntura e cenários globais transformados em estratégia alinhada à realidade do cliente.</p>
+                </div>
 
-            <div className="card-item">
-              <h3>Soluções acessíveis e abaixo do mercado</h3>
-              <p>Consultoria estratégica com preços mais acessíveis do que o mercado tradicional.</p>
+                <div className="card-item">
+                  <h3>Transparência e compromisso técnico</h3>
+                  <p>Atuação ética, processos claros e entregas responsáveis garantem confiança e segurança.</p>
+                </div>
+
+                <div className="card-item">
+                  <h3>Soluções acessíveis e abaixo do mercado</h3>
+                  <p>Consultoria estratégica com preços mais acessíveis do que o mercado tradicional.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="resultados-section">
-        <h2 className="resultados-titulo">RESULTADOS</h2>
-        <div className="resultados-carrossel">
-          <div className="resultados-controles resultados-carrossel-controles">
-            <button type="button" className="controle prev" onClick={() => moverResultados(-1)} aria-label="Ver resultados anteriores">
-              <span aria-hidden="true" />
-            </button>
-
-            <button type="button" className="controle next" onClick={() => moverResultados(1)} aria-label="Ver próximos resultados">
-              <span aria-hidden="true" />
-            </button>
+      {/* ===== RESULTADOS ===== */}
+      <section className="site-section resultados-section" aria-labelledby="resultados-titulo">
+        <div className="site-wrap">
+          <div className="site-cabecalho">
+            <h2 className="resultados-titulo" id="resultados-titulo">Resultados</h2>
           </div>
 
-          <div className="resultados-grid" ref={resultadosRef}>
+          <div className="resultados-grid">
             <div className="resultado-item">
               <img src={calendarIcon} alt="Anos no mercado" />
               <h3>+ 10</h3>
@@ -164,42 +125,43 @@ export const QuemSomos = () => {
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="cases-sucesso-section">
-        <div className="cases-sucesso-titulo">
-          <h2>Cases de sucesso!</h2>
-        </div>
-        <div className="cases-sucesso-area">
-          <div className= "cases-sucesso-controles">
-            <div className="resultados-controles">
-              <button type="button" className="controle prev" onClick={() => moverCases(-1)} aria-label="Ver cases anteriores">
-                <span aria-hidden="true" />
-              </button>
-
-              <button type="button" className="controle next" onClick={() => moverCases(1)} aria-label="Ver próximos cases">
-                <span aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-          <div className="cases-sucesso-grid" ref={casesRef}>
-            <div className="cases-sucesso-item">
-              <img src={caseSucesso1} alt="Case de Sucesso 1" />
-            </div>
-            <div className="cases-sucesso-item">
-              <img src={caseSucesso2} alt="Case de Sucesso 1" />
-            </div>
-            <div className="cases-sucesso-item">
-              <img src={caseSucesso3} alt="Case de Sucesso 1" />
-            </div>
+      {/* ===== CASES ===== */}
+      <section className="site-section site-section--fim cases-sucesso-section" aria-labelledby="cases-titulo">
+        <div className="site-wrap">
+          <div className="site-cabecalho cases-sucesso-titulo">
+            <h2 id="cases-titulo">
+              Depoimentos <span className="site-realce"></span>
+            </h2>
           </div>
 
+          <div className="cases-sucesso-grid">
+            <DepoimentoCard foto={fotoMariana} nome="Mariana Viotto" projeto="Projeto MAV">
+              “A Expand Jr foi a primeira Empresa Júnior com quem trabalhei, e foi essencial para o
+              desenvolvimento do projeto. Sem dúvidas alguma, <strong>eu recomendo a Expand, pois são
+              totalmente eficazes e buscam realmente o resultado</strong>. Muito obrigada pela
+              oportunidade e de terem aceito fazer parte do MAV.”
+            </DepoimentoCard>
+
+            <DepoimentoCard foto={fotoAndre} nome="André Farzat" projeto="Projeto Ed Company">
+              “Com o desejo de expandir seu mercado, a empresa de consultoria de softwares ED Company
+              solicitou para Expand Jr. um Estudo e Análise de Mercado, com foco no Canadá devido a uma
+              experiência prévia de um funcionário da empresa. No entanto, ao longo do projeto a análise
+              se estendeu para o Chile e o Peru. Foi a primeira vez que foi utilizado de forma direta à
+              metodologia SCRUM e, ainda que tenha existido problemas com a efetividade da avaliação de
+              risco, <strong>a Expand Jr. obteve um resultado de qualidade para a ED Company</strong>.”
+            </DepoimentoCard>
+
+            <DepoimentoCard foto={fotoEduardo} nome="Eduardo Komatsu" projeto="Projeto TQOON">
+              “A equipe da Expand Jr. fez um trabalho excelente e super profissional. Obtiveram um
+              resultado muito satisfatório em um assunto complexo e desafiador. <strong>Recomendo os
+              serviços de grande qualidade com excelentes profissionais e preços bem
+              competitivos</strong>. Certamente utilizarei novamente os serviços.”
+            </DepoimentoCard>
+          </div>
         </div>
-        
-
-      </div>
-
-      
-    </section>
+      </section>
+    </main>
   );
 };

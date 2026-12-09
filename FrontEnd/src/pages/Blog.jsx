@@ -1,6 +1,7 @@
 import './Styles/BlogStyles.css';
 import { useState } from "react";
 import blogFeatured from "../assets/imagens/blog-featured.jpg";
+import blogHeroPanda from "../assets/imagens/blog-hero-panda.webp";
 
 const artigos = [
   {
@@ -45,88 +46,174 @@ const artigos = [
   },
 ];
 
+const CATEGORIAS_BASE = ['Comércio Exterior', 'Cultura e RI', 'Geopolítica', 'Notícias'];
+
+const ordPorDataDesc = (a, b) => new Date(b.dataISO) - new Date(a.dataISO);
+
+const categorias = [
+  'Todos',
+  ...new Set([...CATEGORIAS_BASE, ...artigos.map((a) => a.categoria)]),
+];
+
 function Blog() {
   const [filtro, setFiltro] = useState('Todos');
 
-  const ordPorDataDesc = (a, b) => new Date(b.dataISO) - new Date(a.dataISO);
+  // Destaque: o artigo mais recente + os 2 seguintes (cards laterais)
+  const ordenados = [...artigos].sort(ordPorDataDesc);
+  const [destaque, ...demais] = ordenados;
+  const laterais = demais.slice(0, 2);
 
-  const maisRecente = [...artigos].sort(ordPorDataDesc)[0];
-
-  const categorias = [
-    'Todos', ...new Set(['Comércio Exterior','Cultura e RI','Geopolítica','Notícias',
-    ...artigos.map((a) => a.categoria),]),
-  ];
-
-  const artigosFiltrados = artigos
-    .filter((artigo) => filtro === 'Todos' || artigo.categoria === filtro)
-    .sort(ordPorDataDesc);
+  const artigosFiltrados = ordenados.filter(
+    (artigo) => filtro === 'Todos' || artigo.categoria === filtro
+  );
 
   return (
-    <div className="container">
-      <div className="main_container">
+    <main className="blog-page">
+      {/* ===== BACKGROUND ANIMADO ===== */}
+      <div className="blog-bg" aria-hidden="true">
+        <div className="blog-bg-fixed">
+          <span className="blob blob-1" />
+          <span className="blob blob-2" />
+          <span className="blob blob-3" />
+          <span className="blob blob-4" />
+          <span className="blog-bg-grid" />
+          <span className="anel anel-1" />
+          <span className="anel anel-2" />
+        </div>
+      </div>
 
-        <h1>Veja mais sobre nosso Blog!</h1>
-        
-        <div className='caixas'>
-          <div className="resumo">
-            <p>Nosso blog reúne artigos que exploram temas relevantes das <span className='texto-colorido'>Relações Internacionais,
-              Geopolítica e Comércio Exterior</span>, como <span className='texto-colorido'>tendências de mercado</span>, conceitos fundamentais e 
-              análises de conjuntura. Além de oferecer <span className='texto-colorido'>insights valiosos</span>, como desafios da internacionalização
-              e novidades do setor, o conteúdo busca <span className='texto-colorido'>informar, educar e aproximar leads</span> do universo estratégico
-              em que atuamos.</p>
+      {/* ===== HERO ===== */}
+      <header className="blog-hero">
+        <div className="blog-wrap">
+          <div className="blog-hero-card">
+            <div className="blog-hero-texto">
+              <span className="blog-eyebrow">Blog</span>
+              <h1>
+                Veja mais sobre <span className="texto-colorido">nosso Blog!</span>
+              </h1>
+              <p className="blog-lead">
+                Artigos práticos que abrangem{' '}
+                <strong>Relações Internacionais, Geopolítica e Comércio Exterior</strong>, como{' '}
+                <strong>tendências de mercado</strong>, conceitos fundamentais e análises de
+                conjuntura. Além de oferecer <strong>insights valiosos</strong>, como desafios da
+                internacionalização e novidades do setor.
+              </p>
+            </div>
+
+            <div className="blog-hero-foto">
+              <img
+                src={blogHeroPanda}
+                alt="Jovem sorrindo e segurando a mascote, um panda de pelúcia"
+                width="1252"
+                height="1102"
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* ===== EM DESTAQUE ===== */}
+      {destaque && (
+        <section className="blog-section" aria-labelledby="titulo-destaque">
+          <div className="blog-wrap">
+            <div className="section-header">
+              <h2 id="titulo-destaque">
+                Em <span className="texto-colorido">destaque</span>
+              </h2>
+              <a href="#artigos" className="ver-todos">
+                Ver todos <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div className="destaque-grid">
+              <a href={destaque.link} className="destaque-principal">
+                <img src={destaque.imagem} alt="" />
+                <div className="destaque-overlay" />
+                <div className="destaque-conteudo">
+                  <span className="chip">{destaque.categoria}</span>
+                  <h3>{destaque.titulo}</h3>
+                  <p>{destaque.resumo}</p>
+                  <span className="ler-artigo">
+                    Ler artigo <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </a>
+
+              {laterais.length > 0 && (
+                <div className="destaque-laterais">
+                  {laterais.map((artigo) => (
+                    <a key={artigo.id} href={artigo.link} className="destaque-lateral">
+                      <img src={artigo.imagem} alt="" />
+                      <div className="destaque-lateral-texto">
+                        <span className="chip">{artigo.categoria}</span>
+                        <h3>{artigo.titulo}</h3>
+                        <time dateTime={artigo.dataISO}>{artigo.data}</time>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ===== ARTIGOS ===== */}
+      <section className="blog-section blog-section--artigos" id="artigos" aria-labelledby="titulo-artigos">
+        <div className="blog-wrap">
+          <div className="section-header">
+            <h2 id="titulo-artigos">
+              Todos os <span className="texto-colorido">artigos</span>
+            </h2>
           </div>
 
-          {maisRecente && (
-            <a href={maisRecente.link} className="mais_recente">
-              <h2>Artigo mais recente</h2>
-              <img className="img-recentes" src={maisRecente.imagem} alt={maisRecente.titulo} />
-              <h2>{maisRecente.titulo}</h2>
-              <div className="categ_ler">
-                <p className="categoria">{maisRecente.categoria.toUpperCase()}</p>
-                <p>Ler mais</p>
-              </div>
-            </a>
-          )}
-          
+          <div className="filtros" role="group" aria-label="Filtrar artigos por categoria">
+            {categorias.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`filtro-btn ${filtro === cat ? 'active' : ''}`}
+                aria-pressed={filtro === cat}
+                onClick={() => setFiltro(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="artigos-grid">
+            {artigosFiltrados.length > 0 ? (
+              artigosFiltrados.map((artigo, i) => (
+                <a
+                  key={artigo.id}
+                  href={artigo.link}
+                  className="card-artigo"
+                  style={{ '--i': i }}
+                >
+                  <div className="card-artigo-img">
+                    <img src={artigo.imagem} alt="" loading="lazy" />
+                  </div>
+                  <div className="card-artigo-corpo">
+                    <span className="chip">{artigo.categoria}</span>
+                    <h3>{artigo.titulo}</h3>
+                    <p>{artigo.resumo}</p>
+                    <div className="card-artigo-rodape">
+                      <time dateTime={artigo.dataISO}>{artigo.data}</time>
+                      <span className="ler-artigo">
+                        Ler artigo <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              ))
+            ) : (
+              <p className="sem-artigo">Ainda não publicamos nenhum artigo por aqui.</p>
+            )}
+          </div>
         </div>
-
-      </div>
-
-      <h1>Artigos</h1>
-
-      <div className='select-buttons'>
-        {categorias.map((cat) => (
-          <button key={cat} className={`selected-button ${filtro === cat ? 'active' : ''}`} onClick={() => setFiltro(cat)}>
-            {cat}
-          </button>
-        ))}
-      </div> 
-
-      <div className="artigos_container">
-        {artigosFiltrados.length >0 ? (
-          artigosFiltrados.map((artigo)=>(
-            <a href={artigo.link} className="artigo">
-                <img className='img-recentes' src={artigo.imagem} alt={artigo.titulo} />
-                <div className='texto-artigo'>
-                  <p className='categoria'>{artigo.categoria}</p>
-                  <h2>{artigo.titulo}</h2>
-                  <p>{artigo.resumo}</p>
-                  <p>{artigo.data}</p>
-                </div>
-                
-            </a>
-          ))
-          ): (
-            <p className='sem-artigo'>Ainda não publicamos nenhum artigo por aqui</p>
-          ) 
-        }
-
-      </div>
-
-    </div>
- 
+      </section>
+    </main>
   );
 }
-
 
 export default Blog;
