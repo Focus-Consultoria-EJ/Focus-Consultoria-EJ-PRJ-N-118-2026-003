@@ -63,14 +63,7 @@
   object-fit: contain;
   color: var(--navy);
   font-weight: 700;
-  filter: grayscale(100%);
-  opacity: 0.65;
-  transition: opacity 0.2s ease, filter 0.2s ease;
-}
-
-.home-parceiros-logo:hover {
-  filter: grayscale(0%);
-  opacity: 1;
+  filter: none;
 }
 
 @keyframes home-parceiros-scroll {
@@ -103,9 +96,5 @@
   .home-parceiros-viewport {
     mask-image: none;
     -webkit-mask-image: none;
-  }
-
-  .home-parceiros-logo {
-    transition: none;
   }
 }
