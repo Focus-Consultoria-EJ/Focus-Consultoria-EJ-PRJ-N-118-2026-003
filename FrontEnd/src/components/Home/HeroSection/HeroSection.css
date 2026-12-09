@@ -1,6 +1,7 @@
 /* ==========================================================
-   HERO — imagem de fundo + painel escuro (mesmo painel do
-   "Quem somos", "Soluções" e do Blog)
+   HERO — imagem de fundo + texto direto sobre a foto
+   (sem painel: a legibilidade vem do degradê escuro à esquerda,
+   de um halo suave atrás do texto e de uma leve sombra nas letras)
    ========================================================== */
 
 .home-hero {
@@ -9,7 +10,7 @@
   align-items: center;
   min-height: calc(100vh - var(--home-header-h, 60px));
   min-height: calc(100svh - var(--home-header-h, 60px));
-  /* alinha o painel com as demais seções */
+  /* mantém o alinhamento com as demais seções */
   padding: clamp(32px, 6vw, 72px) max(var(--gutter), calc((100% - 1200px) / 2 + var(--gutter)));
   overflow: hidden;
   color: #ffffff;
@@ -31,13 +32,19 @@
   mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
 }
 
-/* escurece a foto e a funde com o fundo azul da página */
+/* escurece a foto onde fica o texto e a deixa clara à direita (onde estão as pessoas) */
 .home-hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(9, 13, 38, 0.78) 0%, rgba(15, 22, 56, 0.4) 60%, rgba(15, 22, 56, 0.12) 100%),
+    linear-gradient(
+      90deg,
+      rgba(9, 13, 38, 0.9) 0%,
+      rgba(11, 17, 46, 0.82) 38%,
+      rgba(15, 22, 56, 0.5) 62%,
+      rgba(15, 22, 56, 0.12) 100%
+    ),
     linear-gradient(180deg, rgba(10, 132, 214, 0.18) 0%, rgba(15, 22, 56, 0.25) 100%);
 }
 
@@ -45,18 +52,21 @@
   position: relative;
   z-index: 2;
   width: min(660px, 100%);
-  padding: clamp(28px, 4.5vw, 52px) clamp(22px, 4vw, 48px);
-  background: linear-gradient(
-    115deg,
-    rgba(9, 13, 38, 0.9) 0%,
-    rgba(15, 22, 56, 0.8) 60%,
-    rgba(22, 48, 108, 0.66) 100%
+}
+
+/* halo escuro e difuso atrás do texto — sem borda, sem caixa */
+.home-hero-content::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -14% -22% -14% -14%;
+  background: radial-gradient(
+    ellipse at 38% 50%,
+    rgba(7, 11, 32, 0.7) 0%,
+    rgba(9, 13, 38, 0.46) 45%,
+    rgba(9, 13, 38, 0) 72%
   );
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--raio-grande);
-  box-shadow: 0 24px 60px rgba(7, 11, 32, 0.4);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  pointer-events: none;
 }
 
 .home-hero-eyebrow {
@@ -66,7 +76,8 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 12px rgba(7, 11, 32, 0.7);
 }
 
 .home-page .home-hero-title {
@@ -75,6 +86,7 @@
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.02em;
+  text-shadow: 0 2px 24px rgba(7, 11, 32, 0.55);
 }
 
 .home-page .home-hero-text {
@@ -82,7 +94,8 @@
   margin-top: clamp(16px, 2.5vw, 24px);
   font-size: clamp(1rem, 1.8vw, 1.2rem);
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 14px rgba(7, 11, 32, 0.75);
 }
 
 .home-hero-actions {
@@ -119,8 +132,8 @@
 }
 
 .home-page .home-hero-btn--secundario {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(9, 13, 38, 0.35);
+  border-color: rgba(255, 255, 255, 0.45);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -135,9 +148,17 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 640px) {
-  .home-hero-content {
-    border-radius: var(--raio);
+/* telas estreitas: o texto ocupa a largura toda, então o escurecimento
+   passa a ser uniforme em vez de só à esquerda */
+@media (max-width: 760px) {
+  .home-hero-overlay {
+    background:
+      linear-gradient(180deg, rgba(9, 13, 38, 0.82) 0%, rgba(11, 17, 46, 0.76) 100%),
+      linear-gradient(180deg, rgba(10, 132, 214, 0.18) 0%, rgba(15, 22, 56, 0.25) 100%);
+  }
+
+  .home-hero-content::before {
+    inset: -8% -6%;
   }
 }
 

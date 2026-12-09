@@ -35,6 +35,23 @@ h1{
   background-attachment: fixed;
 }
 
+.admin-page .admin-logout {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 24px;
+}
+
+.admin-page .admin-logout-error {
+  margin: 0 16px 12px;
+  color: #dc2626;
+  text-align: center;
+}
+
 .selected-button{
     width: 100%;
     background-color: #e0e0e0;
@@ -137,6 +154,11 @@ button:hover {
 }
 
 @media (max-width: 480px) {
+  .admin-page .admin-logout {
+    top: 16px;
+    right: 16px;
+  }
+
   .admin-page .select-buttons {
     gap: 5px;
   }

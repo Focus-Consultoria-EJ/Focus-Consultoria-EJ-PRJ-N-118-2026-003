@@ -137,4 +137,3 @@ export async function alterarSenhaAdmin(senhaAtual, novaSenha) {
 
   return 'Senha administrativa alterada com sucesso!';
 }
-

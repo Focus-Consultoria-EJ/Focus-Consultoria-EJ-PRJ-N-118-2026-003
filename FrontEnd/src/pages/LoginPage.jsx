@@ -3,9 +3,9 @@ import './Styles/LoginStyles.css';
 import './Styles/index.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, LogOut } from 'lucide-react';
 import logo from '../assets/ExpandBranco.png';
-import { loginBlog } from '../services/BlogAuthService.js';
+import { loginBlog, logoutBlog } from '../services/BlogAuthService.js';
 
 function LoginPage() {
   const navigate = useNavigate();
@@ -14,6 +14,7 @@ function LoginPage() {
   const [senha, setSenha] = useState('');
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
+  const [erroLogout, setErroLogout] = useState('');
 
   async function handleLogin(event) {
     event.preventDefault();
@@ -38,6 +39,17 @@ function LoginPage() {
     }
   }
 
+  function handleLogout() {
+    setErroLogout('');
+
+    try {
+      logoutBlog();
+      navigate('/', { replace: true });
+    } catch (error) {
+      setErroLogout(error.message || 'Não foi possível sair da conta.');
+    }
+  }
+
   return (
     <div className="container login-page">
       <div
@@ -50,8 +62,18 @@ function LoginPage() {
         }}
       />
 
+      <button
+        type="button"
+        className="admin-login-logout"
+        onClick={handleLogout}
+      >
+        <LogOut size={18} aria-hidden="true" />
+        Sair
+      </button>
+
       <h1>Login</h1>
       <p>Área da equipe Expand Jr.</p>
+      {erroLogout && <p className="admin-login-logout-error" role="alert">{erroLogout}</p>}
 
       <form className="form-box" onSubmit={handleLogin}>
         <div className="input-group">
