@@ -1,9 +1,19 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ServicesSection.css';
-import servico1 from '../../../assets/imagens/home/servico-1.jpg';
-import servico2 from '../../../assets/imagens/home/servico-2.jpg';
-import servico3 from '../../../assets/imagens/home/servico-3.jpg';
+import imagem1 from '../../../assets/imagens/img1.jpg';
+import imagem2 from '../../../assets/imagens/img2.jpg';
+import imagem3 from '../../../assets/imagens/img3.jpg';
+import imagem4 from '../../../assets/imagens/img4.jpg';
+import imagem6 from '../../../assets/imagens/img5.jpg';
+import imagem12 from '../../../assets/imagens/img6.png';
+import imagem7 from '../../../assets/imagens/img7.png';
+import imagem5 from '../../../assets/imagens/img8.png';
+import imagem9 from '../../../assets/imagens/img9.jpg';
+import imagem11 from '../../../assets/imagens/img10.png';
+import imagem10 from '../../../assets/imagens/img11.png';
+import imagem13 from '../../../assets/imagens/img12.png';
+import imagem8 from '../../../assets/imagens/img13.png';
 
 const TITULO_INICIO = 'Nossos';
 const TITULO_REALCE = 'serviços';
@@ -15,14 +25,14 @@ const SERVICOS = [
     titulo: 'Estudo e Análise de Mercado Internacional',
     descricao: 'Pesquisa sobre o setor e a viabilidade de atuação da empresa em mercados estrangeiros.',
     categorias: ['internacional', 'cnpj'],
-    imagem: servico1,
+    imagem: imagem1,
   },
   {
     id: 2,
     titulo: 'Planejamento Logístico Nacional',
     descricao: 'Planejamento de transporte e distribuição de produtos dentro do território brasileiro.',
     categorias: ['nacional', 'cpf'],
-    imagem: servico2,
+    imagem: imagem2,
   },
   {
     id: 3,
@@ -30,8 +40,80 @@ const SERVICOS = [
     descricao:
       'Mapeamento e organização da documentação necessária para operações de importação e exportação, reduzindo riscos e erros no processo de internacionalização.',
     categorias: ['internacional', 'cnpj'],
-    imagem: servico3,
+    imagem: imagem3,
   },
+  {
+    id: 4,
+    titulo: 'Planejamento Logístico Internacional',
+    descricao: 'Estudo do fluxo de mercadorias para exportar ou importar produtos com eficiência e segurança.',
+    categorias: ['internacional', 'cnpj'],
+    imagem: imagem4,
+  },
+  {
+    id: 5,
+    titulo: 'Análise de Mercado Alvo Internacional',
+    descricao: 'Identificação dos países mais promissores para inserção ou expansão do produto no exterior.',
+    categorias: ['internacional', 'cnpj'],
+    imagem: imagem5,
+  },
+  {
+    id: 6,
+    titulo: 'Análise de Mercado Alvo Nacional',
+    descricao:
+      'Identificação dos estados mais estratégicos para crescimento da empresa no Brasil.',
+    categorias: ['nacional', 'cnpj'],
+    imagem: imagem6,
+  },
+  {
+    id: 7,
+    titulo: 'Dupla Nacionalidade Portuguesa',
+    descricao: 'Orientação completa para reconhecimento da cidadania portuguesa conforme legislação vigente.',
+    categorias: ['nacional', 'cpf'],
+    imagem: imagem7,
+  },
+  {
+    id: 8,
+    titulo: 'Assessoria de Visto Americano',
+    descricao: 'Acompanhamento no processo de solicitação do visto de turismo e negócios para os EUA.',
+    categorias: ['nacional', 'cpf'],
+    imagem: imagem8,
+  },
+  {
+    id: 9,
+    titulo: 'Assessoria de Passaporte Brasileiro',
+    descricao: 'Suporte nas etapas de emissão do passaporte junto à Polícia Federal.',
+    categorias: ['nacional', 'cpf'],
+    imagem: imagem9,
+  },
+  {
+    id: 10,
+    titulo: 'Prospecção Nacional',
+    descricao: 'Identificação e contrato com poteciais compradores e parceiros no Brasil, para gerar novas oportunidades de  negócio e fortalecer sua atuação no mercado nacional.',
+    categorias: ['nacional', 'cnpj'],
+    imagem: imagem10,
+  },
+  {
+    id: 11,
+    titulo: 'Prospecção Internacional',
+    resumo: 'Identificação e contrato com poteciais compradores e parceiros no exterior, para gerar oportunidades reais de  negócios e expandir a atuação internacional.',
+    categorias: ['internacional', 'cnpj'],
+    imagem: imagem11,
+  },
+  {
+    id: 12,
+    titulo: 'Dupla Nacionalidade Italiana',
+    resumo: 'Consulta para organização e orientação no processo de obtenção da cidadania italiana.',
+    categorias: ['nacional', 'cpf'],
+    imagem: imagem12,
+  },
+  {
+    id: 13,
+    titulo: 'Estudo e Análise de Mercado Nacional',
+    resumo: 'Análise sobre o setor e o potencial de expansão da empresa dentro do mercado brasileiro.',
+    categorias: ['nacional', 'cnpj'],
+    imagem: imagem13,
+  },
+
 ];
 
 const FILTROS = [
