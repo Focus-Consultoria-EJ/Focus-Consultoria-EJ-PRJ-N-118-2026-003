@@ -1,53 +1,113 @@
+/* ==========================================================
+   DEPOIMENTOS — grade + cartão (DepoimentoCard.jsx)
+   Substitui as regras do carrossel antigo (.cases-sucesso-grid)
+   ========================================================== */
+
+/* grade: 3 colunas no desktop, 1 coluna abaixo de 1000px */
+.pagina-site .cases-sucesso-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 28px);
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
 .depoimento-card {
   display: flex;
-  min-width: 0;
   flex-direction: column;
-  gap: 18px;
-  padding: clamp(20px, 2.5vw, 28px);
-  background: var(--fundo-claro);
-  border: 1px solid var(--borda);
-  border-top: 4px solid var(--azul);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra);
-}
-
-.depoimento-card__perfil {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.depoimento-card__foto {
-  width: 76px;
-  height: 76px;
-  flex: 0 0 auto;
-  object-fit: cover;
-  border: 3px solid var(--branco);
-  border-radius: 50%;
-  box-shadow: var(--sombra);
-}
-
-.depoimento-card__nome {
-  color: var(--navy-escuro);
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.depoimento-card__projeto {
-  margin-top: 4px;
-  color: var(--texto-suave);
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-.depoimento-card__texto {
+  gap: clamp(16px, 2vw, 22px);
+  min-width: 0;
   margin: 0;
-  color: var(--texto-suave);
-  font-size: 0.98rem;
-  line-height: 1.7;
+  padding: clamp(24px, 3vw, 34px) clamp(20px, 2.6vw, 32px) clamp(26px, 3vw, 34px);
+  background: var(--fundo-claro, #eef4fb);
+  border: 1px solid var(--borda, #dbe5f1);
+  border-top: 4px solid var(--azul, #0a84d6);
+  border-radius: 20px;
+  box-shadow: 0 14px 34px rgba(7, 11, 32, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.depoimento-card__texto strong {
-  color: var(--navy-escuro);
+.depoimento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(7, 11, 32, 0.3);
+}
+
+/* ---------- foto + identificação (centralizadas, foto grande) ---------- */
+
+.depoimento-pessoa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.pagina-site .depoimento-foto {
+  display: block;
+  width: 100px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: var(--azul, #0a84d6);
+  box-shadow: 0 10px 26px rgba(15, 22, 56, 0.28);
+}
+
+.depoimento-pessoa figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pagina-site .depoimento-nome {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--navy-escuro, #0f1638);
+}
+
+.pagina-site .depoimento-projeto {
+  font-size: 0.95rem;
+  color: var(--texto-suave, #5b6585);
+}
+
+/* ---------- texto justificado ---------- */
+
+.pagina-site .depoimento-texto {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.2vw, 1.02rem);
+  line-height: 1.7;
+  color: var(--texto-suave, #5b6585);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.pagina-site .depoimento-texto strong {
+  font-weight: 700;
+  color: var(--navy-escuro, #0f1638);
+}
+
+/* ---------- responsivo ---------- */
+
+@media (max-width: 999px) {
+  .pagina-site .cases-sucesso-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 680px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagina-site .depoimento-foto {
+    width: 160px;
+    border-width: 3px;
+  }
 }

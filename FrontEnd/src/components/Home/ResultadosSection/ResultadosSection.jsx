@@ -1,6 +1,7 @@
 import './ResultadosSection.css';
 
-const TITULO = 'NOSSOS RESULTADOS';
+const TITULO_INICIO = 'Nossos';
+const TITULO_REALCE = 'resultados';
 
 function Icone({ children }) {
   return (
@@ -91,7 +92,7 @@ export default function ResultadosSection() {
     <section className="home-resultados" aria-labelledby="home-resultados-title">
       <div className="home-resultados-container">
         <h2 id="home-resultados-title" className="home-resultados-title">
-          {TITULO}
+          {TITULO_INICIO} <span className="home-realce">{TITULO_REALCE}</span>
         </h2>
 
         <ul className="home-resultados-grid">

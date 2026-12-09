@@ -5,7 +5,8 @@ import servico1 from '../../../assets/imagens/home/servico-1.jpg';
 import servico2 from '../../../assets/imagens/home/servico-2.jpg';
 import servico3 from '../../../assets/imagens/home/servico-3.jpg';
 
-const TITULO = 'NOSSOS SERVIÇOS';
+const TITULO_INICIO = 'Nossos';
+const TITULO_REALCE = 'serviços';
 const ROTA_CONTATO = '/contato';
 
 const SERVICOS = [
@@ -91,7 +92,7 @@ export default function ServicesSection() {
       <div className="home-servicos-container">
         <div className="home-servicos-header">
           <h2 id="home-servicos-title" className="home-servicos-title">
-            {TITULO}
+            {TITULO_INICIO} <span className="home-realce">{TITULO_REALCE}</span>
           </h2>
         </div>
 
@@ -116,7 +117,7 @@ export default function ServicesSection() {
                     <h3 className="home-servicos-card-title">{atual.titulo}</h3>
                     <ul className="home-servicos-card-tags" aria-label="Categorias">
                       {atual.categorias.map((categoria) => (
-                        <li key={categoria} className="home-servicos-card-tag">
+                        <li key={categoria} className="home-servicos-card-tag" data-categoria={categoria}>
                           {ROTULO_CATEGORIA[categoria]}
                         </li>
                       ))}

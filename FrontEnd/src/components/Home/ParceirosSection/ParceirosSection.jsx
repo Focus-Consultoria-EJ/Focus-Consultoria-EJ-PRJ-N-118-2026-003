@@ -4,7 +4,8 @@ import LogoNova from '../../../assets/logos/LogoNova.png';
 
 import './ParceirosSection.css';
 
-const TITULO = 'Nossos Parceiros';
+const TITULO_INICIO = 'Nossos';
+const TITULO_REALCE = 'parceiros';
 
 const PARCEIROS = [
   { id: 1, nome: 'Parceiro 1', logo: ExpandAzul },
@@ -21,7 +22,7 @@ export default function ParceirosSection() {
   return (
     <section className="home-parceiros" aria-labelledby="home-parceiros-title">
       <h2 id="home-parceiros-title" className="home-parceiros-title">
-        {TITULO}
+        {TITULO_INICIO} <span className="home-realce">{TITULO_REALCE}</span>
       </h2>
 
       <div className="home-parceiros-band">

@@ -1,9 +1,8 @@
 /* ==========================================================
-   PÁGINA INICIAL — camada de harmonização
-   As seções (HeroSection, ServicesSection...) têm CSS próprio.
-   Aqui ficam só as bases que se repetem nas outras páginas:
-   paleta, fontes e proteções de responsividade.
-   Se este arquivo já tiver regras suas, cole isto NO FINAL.
+   PÁGINA INICIAL — base compartilhada pelas seções da Home
+   Mesmos tokens, fontes e fundo das outras páginas (Tema.css).
+   Se este arquivo já tiver regras suas, substitua o conteúdo
+   por este (as seções têm o CSS próprio na pasta delas).
    ========================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
@@ -23,8 +22,19 @@
   --sombra: 0 6px 20px rgba(15, 22, 56, 0.08);
   --sombra-hover: 0 14px 32px rgba(15, 22, 56, 0.16);
   --gradiente-botao: linear-gradient(135deg, #0a84d6, #2f5be0);
+  --gutter: clamp(16px, 5vw, 48px);
+  /* largura de conteúdo igual à do .site-wrap das outras páginas */
+  --home-largura: min(1200px, calc(100% - 2 * var(--gutter)));
+  /* espaço vertical entre as seções */
+  --home-espaco: clamp(36px, 6vw, 72px);
 
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
   font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--texto);
+  /* reserva: se o <FundoAnimado /> não estiver na página, o fundo continua azul */
+  background: linear-gradient(135deg, #0e5ca3 0%, #1b3f84 45%, #161c4a 100%);
   overflow-x: clip;
 }
 
@@ -36,6 +46,7 @@
 
 /* mesma tipografia das demais páginas */
 .home-page :is(h1, h2, h3, h4) {
+  margin: 0;
   font-family: 'Montserrat', 'Nunito', system-ui, sans-serif;
 }
 
@@ -43,10 +54,24 @@
   font-family: inherit;
 }
 
+.home-page p {
+  margin: 0;
+}
+
+.home-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
 /* nenhuma imagem ou vídeo estoura a tela no celular */
 .home-page img,
 .home-page video {
   max-width: 100%;
+}
+
+/* palavra destacada nos títulos (igual ao "Quem somos" e ao Blog) */
+.home-page .home-realce {
+  color: var(--azul-claro);
 }
 
 @media (prefers-reduced-motion: reduce) {

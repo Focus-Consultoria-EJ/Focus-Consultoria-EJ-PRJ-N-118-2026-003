@@ -2,7 +2,8 @@ import servico1 from '../../../assets/imagens/home/servico-1.jpg';
 import { Link } from 'react-router-dom';
 import './BlogSection.css';
 
-const TITULO = 'Veja mais sobre nosso Blog!';
+const TITULO_INICIO = 'Veja mais sobre';
+const TITULO_REALCE = 'nosso Blog!';
 
 const IMAGENS = {
   artigo: servico1,
@@ -22,7 +23,7 @@ export default function BlogSection() {
     <section className="home-blog" aria-labelledby="home-blog-title">
       <div className="home-blog-container">
         <h2 id="home-blog-title" className="home-blog-title">
-          {TITULO}
+          {TITULO_INICIO} <span className="home-realce">{TITULO_REALCE}</span>
         </h2>
 
         <article className="home-blog-latest">

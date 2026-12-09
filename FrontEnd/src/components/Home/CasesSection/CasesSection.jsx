@@ -1,28 +1,34 @@
-import marianaViotto from '../../../assets/imagens/clientes/mariana-viotto.jpg';
 import { useState } from 'react';
 import './CasesSection.css';
+import fotoMariana from '../../../assets/cases/mariana.jpg';
+import fotoAndre from '../../../assets/cases/andre.jpg';
+import fotoEduardo from '../../../assets/cases/eduardo.jpg';
 
-const TITULO = 'Cases de Sucesso!';
-
-const IMAGENS = {
-  mariana: marianaViotto,
-};
+const TITULO_INICIO = 'Depoimentos';
+const TITULO_REALCE = '';
 
 const DEPOIMENTOS = [
   {
     nome: 'Mariana Viotto',
     texto:
-      '“A Expand Jr foi a primeira Empresa Júnior com quem trabalhei, e foi essencial para o desenvolvimento do projeto. Sem dúvidas alguma, eu recomendo a Expand, pois são totalmente eficazes e buscam realmente o resultado. Muito obrigada pela oportunidade e de terem aceito fazer parte do MAV.” – Projeto MAV',
+      '“A Expand Jr foi a primeira Empresa Júnior com quem trabalhei, e foi essencial para o desenvolvimento do projeto. Sem dúvidas alguma, eu recomendo a Expand, pois são totalmente eficazes e buscam realmente o resultado. Muito obrigada pela oportunidade e de terem aceito fazer parte do MAV.”',
     parteEmNegrito: 'eu recomendo a Expand, pois são totalmente eficazes e buscam realmente o resultado',
-    foto: marianaViotto,
+    foto: fotoMariana,
   },
   {
-    nome: 'Carlos Mendes',
+    nome: 'André Farzat',
     texto:
-      '“O estudo de mercado entregue pela Expand Jr foi decisivo para escolhermos o primeiro país de destino. Profissionalismo e clareza do início ao fim, com um custo muito abaixo do que encontramos no mercado.” – Exportação de Café Especial',
-    parteEmNegrito: 'Profissionalismo e clareza do início ao fim',
-    foto: marianaViotto,
+      '“Com o desejo de expandir seu mercado, a empresa de consultoria de softwares ED Company solicitou para Expand Jr. um Estudo e Análise de Mercado, com foco no Canadá devido a uma experiência prévia de um funcionário da empresa. No entanto, ao longo do projeto a análise se estendeu para o Chile e o Peru. Foi a primeira vez que foi utilizado de forma direta à metodologia SCRUM e, ainda que tenha existido problemas com a efetividade da avaliação de risco, a Expand Jr. obteve um resultado de qualidade para a ED Company.”',
+    parteEmNegrito: 'a Expand Jr. obteve um resultado de qualidade para a ED Company',
+    foto: fotoAndre,
   },
+  {
+    nome: 'Eduardo Komatsu',
+    texto:
+      '“A equipe da Expand Jr. fez um trabalho excelente e super profissional. Obtiveram um resultado muito satisfatório em um assunto complexo e desafiador. Recomendo os serviços de grande qualidade com excelentes profissionais e preços bem competitivos. Certamente utilizarei novamente os serviços.”',
+    parteEmNegrito: 'Recomendo os serviços de grande qualidade com excelentes profissionais e preços bem competitivos',
+    foto: fotoEduardo,
+  }
 ];
 
 function TextoComNegrito({ texto, parteEmNegrito }) {
@@ -62,7 +68,7 @@ export default function CasesSection() {
   return (
     <section className="home-cases" aria-labelledby="home-cases-title">
       <h2 id="home-cases-title" className="home-cases-title">
-        {TITULO}
+        {TITULO_INICIO} <span className="home-realce">{TITULO_REALCE}</span>
       </h2>
 
       <div className="home-cases-band">
@@ -83,11 +89,11 @@ export default function CasesSection() {
                 Depoimento {indice + 1} de {total}
               </p>
               <div className="home-cases-person">
-                <img className="home-cases-photo" src={atual.foto} alt="" decoding="async" />  
+                <img className="home-cases-photo" src={atual.foto} alt={`Foto de ${atual.nome}`} decoding="async" />
                 <figcaption className="home-cases-name">{atual.nome}</figcaption>
               </div>
               <blockquote className="home-cases-quote">
-                <p className="home-cases-text">
+                <p className="home-cases-text" lang="pt-BR">
                   <TextoComNegrito texto={atual.texto} parteEmNegrito={atual.parteEmNegrito} />
                 </p>
               </blockquote>

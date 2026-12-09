@@ -1,48 +1,36 @@
-.home-parceiros,
-.home-parceiros *,
-.home-parceiros *::before,
-.home-parceiros *::after {
-  box-sizing: border-box;
-}
+/* ==========================================================
+   PARCEIROS — faixa de logos em painel claro arredondado
+   ========================================================== */
 
 .home-parceiros {
   width: 100%;
-  padding: 50px 0 29px;
-  background:
-    linear-gradient(180deg, rgba(28, 77, 132, 0) 65%, #1c4d84 100%),
-    linear-gradient(135deg, var(--home-blue, #1870b1) 0%, var(--home-navy-deep, #1f2b57) 100%);
-  font-family: 'Poppins', sans-serif;
-  clip-path: polygon(
-    0 4px, 6% 14px, 13% 5px, 20% 15px, 27% 3px, 34% 12px, 41% 4px, 48% 16px, 55% 5px,
-    62% 14px, 69% 2px, 76% 13px, 82% 6px, 89% 16px, 95% 4px, 100% 14px,
-    100% 100%, 0 100%
-  );
+  padding-top: var(--home-espaco);
 }
 
-.home-parceiros-title {
-  margin: 0 0 clamp(28px, 4vw, 40px);
-  padding: 0 clamp(16px, 4vw, 32px);
+.home-page .home-parceiros-title {
+  width: var(--home-largura);
+  margin: 0 auto clamp(18px, 3vw, 28px);
   color: #ffffff;
-  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.5rem);
-  font-weight: 800;
-  text-align: center;
-  text-shadow: 0 4px 14px rgba(10, 15, 45, 0.35);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .home-parceiros-band {
-  width: 100%;
-  padding: clamp(44px, 5vw, 60px) 0;
-  background-color: var(--home-bg, #eef0f3);
+  width: var(--home-largura);
+  margin-inline: auto;
+  padding: clamp(28px, 4vw, 44px) 0;
+  background: var(--fundo-claro);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-hover);
 }
 
 .home-parceiros-viewport {
   position: relative;
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
 }
 
 .home-parceiros-track {
@@ -73,10 +61,10 @@
   max-width: 100%;
   max-height: 56px;
   object-fit: contain;
-  color: var(--home-navy, #232650);
+  color: var(--navy);
   font-weight: 700;
   filter: grayscale(100%);
-  opacity: 0.6;
+  opacity: 0.65;
   transition: opacity 0.2s ease, filter 0.2s ease;
 }
 
@@ -91,6 +79,12 @@
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .home-parceiros-band {
+    border-radius: var(--raio);
   }
 }
 
