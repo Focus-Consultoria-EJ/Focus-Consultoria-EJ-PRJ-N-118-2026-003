@@ -10,6 +10,8 @@ import Artigo from './pages/Artigo.jsx'
 import PaginaInicial from './pages/PaginaInicial.jsx'
 import CriarPost from './pages/CriarPost.jsx'
 import ModeracaoComentarios from './pages/ModeracaoComentarios.jsx';
+import RecuperarSenha from './pages/RecuperarSenha.jsx';
+import RedefinirSenha from './pages/RedefinirSenha.jsx';
 import { Header } from './components/Header/Header.jsx'
 import { Footer } from './components/Footer/Footer.jsx'
 import AdminProtectedRoute from './components/Admin/AdminProtectedRoute.jsx'
@@ -45,6 +47,8 @@ const router = createBrowserRouter([
   },
   { path: '/login', element: <LoginPage /> },
   { path: '/admin-login', element: <AdminLogin /> },
+  { path: '/esqueci-senha', element: <RecuperarSenha /> },
+  { path: '/redefinir-senha', element: <RedefinirSenha /> },
   {
     element: <AdminProtectedRoute />,
     children: [

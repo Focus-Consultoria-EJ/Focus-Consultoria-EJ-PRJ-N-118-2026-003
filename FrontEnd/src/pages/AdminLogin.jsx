@@ -1,7 +1,7 @@
 import './Styles/LoginStyles.css';
 import './Styles/index.css';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, LogOut } from 'lucide-react';
 import logo from '../assets/ExpandBranco.png';
 import { loginAdmin, logoutAdmin } from '../services/AdminAuthService.js';
@@ -124,6 +124,9 @@ function AdminLogin() {
         >
           {carregando ? 'Entrando...' : 'Entrar'}
         </button>
+        <Link className="login-link" to="/esqueci-senha?tipo=admin">
+          Esqueci minha senha
+        </Link>
       </form>
     </div>
   );

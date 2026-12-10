@@ -2,7 +2,7 @@
 import './Styles/LoginStyles.css';
 import './Styles/index.css';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, LogOut } from 'lucide-react';
 import logo from '../assets/ExpandBranco.png';
 import { loginBlog, logoutBlog } from '../services/BlogAuthService.js';
@@ -123,6 +123,9 @@ function LoginPage() {
         >
           {carregando ? 'Entrando...' : 'Entrar'}
         </button>
+        <Link className="login-link" to="/esqueci-senha?tipo=equipe">
+          Esqueci minha senha
+        </Link>
       </form>
     </div>
   );
