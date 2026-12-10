@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { solicitarRecuperacaoSenhaAdmin } from '../services/AdminAuthService.js';
-import logo from '../assets/ExpandBranco.png';
+import logo from '../assets/ExpandBranco.webp';
 import './Styles/LoginStyles.css';
 
 export default function RecuperarSenha() {

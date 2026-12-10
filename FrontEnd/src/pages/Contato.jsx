@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { enviarContato } from '../services/ContatoService.js';
 import FundoAnimado from '../components/FundoAnimado/FundoAnimado';
 import fotoContato from '../assets/contato/contato-foto.webp';
+import PageMetadata from '../components/SEO/PageMetadata.jsx';
 
 import './Styles/Tema.css';
 import './Styles/ContatoStyles.css';
@@ -60,6 +61,14 @@ function Contato() {
 
   return (
     <main className="pagina-site contato-page">
+      <PageMetadata
+        title="Contato | Expand Jr. – Consultoria Internacional"
+        description="Conte seu desafio para a Expand Jr. e descubra como levar seu negócio ao mercado internacional. Retornamos o mais breve possível."
+        breadcrumbs={[
+          { name: 'Início', path: '/' },
+          { name: 'Contato', path: '/contato' },
+        ]}
+      />
       <FundoAnimado />
 
       <div className="site-wrap contato-layout">

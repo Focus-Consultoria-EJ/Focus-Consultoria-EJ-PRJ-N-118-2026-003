@@ -1,9 +1,10 @@
 import './Footer.css';
+import { Link } from 'react-router-dom';
 
 import iconInstagram from '../../assets/icons/instagram.svg';
 import iconLinkedin from '../../assets/icons/linkedin.svg';
 import iconMail from '../../assets/icons/mail.svg';
-import logoExpand from '../../assets/ExpandBranco.png';
+import logoExpand from '../../assets/ExpandBranco.webp';
 
 export function Footer() {
   return (
@@ -11,9 +12,9 @@ export function Footer() {
       
       <div className="footer-content">
         <div className="footer-brand">
-          <a className="footer-logo" href="#inicio" aria-label="Expand Jr. - início">
+          <Link className="footer-logo" to="/" aria-label="Expand Jr. - início">
             <img src={logoExpand} alt="Expand Jr." />
-          </a>
+          </Link>
           <p>
             Empresa Júnior de Relações Internacionais da
             UFRJ. <br />Consultoria internacional de alto impacto.
@@ -21,10 +22,10 @@ export function Footer() {
         </div>
 
         <nav className="footer-nav">
-          <a href="/quem-somos">Quem Somos</a>
-          <a href="/solucoes">Soluções</a>
-          <a href="/blog">Blog</a>
-          <a href="/contato">Contato</a>
+          <Link to="/quem-somos">Quem Somos</Link>
+          <Link to="/solucoes">Soluções</Link>
+          <Link to="/blog">Blog</Link>
+          <Link to="/contato">Contato</Link>
         </nav>
 
         <div className="footer-social">

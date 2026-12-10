@@ -1,25 +1,27 @@
 import './Styles/Tema.css';
 import './Styles/Solucoes.css';
 import { useState } from "react";
+import { Link } from 'react-router-dom';
 import FundoAnimado from '../components/FundoAnimado/FundoAnimado';
 import imagemTime from "../assets/solucoes-recorte.webp";
 import cnpjIcon from "../assets/icons/cnpj.svg";
 import cpfIcon from '../assets/icons/cpf.svg';
 import brIcon from "../assets/icons/br.svg";
 import globoIcon from "../assets/icons/globo.svg";
-import imagem1 from '../assets/imagens/img1.jpg';
-import imagem2 from '../assets/imagens/img2.jpg';
-import imagem3 from '../assets/imagens/img3.jpg';
-import imagem4 from '../assets/imagens/img4.jpg';
-import imagem5 from '../assets/imagens/img5.jpg';
-import imagem9 from '../assets/imagens/img6.png';
-import imagem8 from '../assets/imagens/img7.png';
-import imagem6 from '../assets/imagens/img8.png';
-import imagem12 from '../assets/imagens/img9.jpg';
-import imagem13 from '../assets/imagens/img10.png';
-import imagem7 from '../assets/imagens/img11.png';
-import imagem11 from '../assets/imagens/img12.png';
-import imagem10 from '../assets/imagens/img13.png';
+import PageMetadata from '../components/SEO/PageMetadata.jsx';
+import imagem1 from '../assets/imagens/img1.webp';
+import imagem2 from '../assets/imagens/img2.webp';
+import imagem3 from '../assets/imagens/img3.webp';
+import imagem4 from '../assets/imagens/img4.webp';
+import imagem5 from '../assets/imagens/img5.webp';
+import imagem9 from '../assets/imagens/img6.webp';
+import imagem8 from '../assets/imagens/img7.webp';
+import imagem6 from '../assets/imagens/img8.webp';
+import imagem12 from '../assets/imagens/img9.webp';
+import imagem13 from '../assets/imagens/img10.webp';
+import imagem7 from '../assets/imagens/img11.webp';
+import imagem11 from '../assets/imagens/img12.webp';
+import imagem10 from '../assets/imagens/img13.webp';
 
 const icones = {
   CNPJ: cnpjIcon,
@@ -133,7 +135,7 @@ const servicos = [
     categoria: 'CNPJ',
     alcance: 'BR',
     titulo: 'Prospecção Nacional',
-    resumo: 'Identificação e contrato com poteciais compradores e parceiros no Brasil, para gerar novas oportunidades de  negócio e fortalecer sua atuação no mercado nacional.',
+    resumo: 'Identificação e contato com potenciais compradores e parceiros no Brasil para gerar novas oportunidades de negócio e fortalecer sua atuação no mercado nacional.',
     imagem: imagem12,
     link: '#',
   },
@@ -142,7 +144,7 @@ const servicos = [
     categoria: 'CNPJ',
     alcance: 'Internacional',
     titulo: 'Prospecção Internacional',
-    resumo: 'Identificação e contrato com poteciais compradores e parceiros no exterior, para gerar oportunidades reais de  negócios e expandir a atuação internacional.',
+    resumo: 'Identificação e contato com potenciais compradores e parceiros no exterior para gerar oportunidades reais de negócio e expandir a atuação internacional.',
     imagem: imagem13,
     link: '#',
   },
@@ -161,6 +163,14 @@ function Solucoes () {
 
   return (
     <main className="pagina-site solucoes-page">
+      <PageMetadata
+        title="Serviços de Comércio Exterior e Mercado | Expand Jr."
+        description="Estudo de mercado, planejamento logístico, análise burocrática, prospecção, cidadania e vistos: conheça os serviços da Expand Jr."
+        breadcrumbs={[
+          { name: 'Início', path: '/' },
+          { name: 'Soluções', path: '/solucoes' },
+        ]}
+      />
       <FundoAnimado />
 
       {/* ===== HERO ===== */}
@@ -203,11 +213,12 @@ Conheça nossos serviços de consultoria em mercado nacional e internacional, lo
           <div className="solucoes-grid">
             {servicosFiltrados.map((servico, i) => (
 
-              <a
+              <Link
                 key={servico.id}
-                href={servico.link}
+                to="/contato"
                 className="solucoes-card site-anima"
                 style={{ '--i': i }}
+                aria-label={`Fale com a equipe sobre ${servico.titulo}`}
               >
                 <div className="solucoes-card-img">
                   <img src={servico.imagem} alt={servico.titulo} loading="lazy" />
@@ -223,7 +234,7 @@ Conheça nossos serviços de consultoria em mercado nacional e internacional, lo
                   </div>
                   <p>{servico.resumo}</p>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>

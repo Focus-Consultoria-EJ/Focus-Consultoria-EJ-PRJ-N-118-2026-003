@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import servico1 from '../../../assets/imagens/home/servico-1.jpg';
+import servico1 from '../../../assets/imagens/img1.webp';
 
 import {
   buscarPostMaisRecente,
@@ -142,9 +142,12 @@ export default function BlogSection() {
               }}
             />
 
-            <p className="home-blog-latest-title">
+            <Link
+              className="home-blog-latest-title"
+              to={`/blog/${encodeURIComponent(artigo.pontoChave)}`}
+            >
               {artigo.titulo}
-            </p>
+            </Link>
 
             <div className="home-blog-latest-footer">
 
@@ -174,8 +177,9 @@ export default function BlogSection() {
               <Link
                 to={`/blog/${encodeURIComponent(artigo.pontoChave)}`}
                 className="home-blog-link"
+                aria-label={`Ler artigo: ${artigo.titulo}`}
               >
-                Ler mais
+                Ler artigo
               </Link>
 
             </div>

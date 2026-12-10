@@ -5,8 +5,6 @@
    por este (as seções têm o CSS próprio na pasta delas).
    ========================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
-
 .home-page {
   --azul: #0a84d6;
   --azul-claro: #4db3ff;

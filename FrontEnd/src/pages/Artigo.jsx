@@ -15,7 +15,8 @@ import Comentarios from '../components/Comentarios/Comentarios.jsx';
 import { buscarPostPublicado } from '../services/BlogService.js';
 import { obterUrlCapa } from '../services/PostsService.js';
 
-import blogFeatured from '../assets/imagens/blog-featured.jpg';
+import blogFeatured from '../assets/imagens/blog-featured.webp';
+import PageMetadata from '../components/SEO/PageMetadata.jsx';
 
 function formatarData(data) {
   if (!data) return '';
@@ -81,9 +82,42 @@ function Artigo() {
 
   // URL da capa
   const imagem = obterUrlCapa(post?.capa) || blogFeatured;
+  const artigoSchema = post
+    ? {
+        '@type': 'BlogPosting',
+        headline: post.titulo,
+        description: post.resumo,
+        image: imagem,
+        datePublished: post.dataPublicacao,
+        dateModified: post.dataEdicao || post.dataPublicacao,
+        author: {
+          '@type': 'Person',
+          name: post.autor || 'Expand Jr.',
+        },
+        mainEntityOfPage: typeof window === 'undefined'
+          ? undefined
+          : `${window.location.origin}${window.location.pathname}`,
+      }
+    : undefined;
 
   return (
     <main className="blog-page artigo-page">
+      <PageMetadata
+        title={post ? `${post.titulo} | Blog Expand Jr.` : 'Artigo não encontrado | Expand Jr.'}
+        description={post?.resumo || 'Artigos sobre relações internacionais, geopolítica e comércio exterior.'}
+        noindex={!carregando && !post}
+        image={post ? imagem : blogFeatured}
+        type={post ? 'article' : 'website'}
+        publishedTime={post?.dataPublicacao}
+        modifiedTime={post?.dataEdicao || post?.dataPublicacao}
+        author={post?.autor || 'Expand Jr.'}
+        breadcrumbs={[
+          { name: 'Início', path: '/' },
+          { name: 'Blog', path: '/blog' },
+          ...(post ? [{ name: post.titulo, path: `/blog/${slug}` }] : []),
+        ]}
+        schema={artigoSchema}
+      />
 
       {/* Background reaproveitado do Blog */}
       <div className="blog-bg" aria-hidden="true">
@@ -194,6 +228,8 @@ function Artigo() {
                 <img
                   src={imagem}
                   alt={`Capa do artigo: ${post.titulo}`}
+                  loading="eager"
+                  fetchPriority="high"
                 />
               </div>
 

@@ -1,23 +1,31 @@
 import './Styles/Tema.css';
 import './Styles/QuemSomos.css';
 import FundoAnimado from '../components/FundoAnimado/FundoAnimado';
-import ExpandAzul from "../assets/logos/ExpandAzul.png";
-import LogoNova from "../assets/logos/LogoNova.png";
+import ExpandAzul from "../assets/logos/ExpandAzul.webp";
 import calendarIcon from "../assets/icons/calendar.svg";
 import clockIcon from "../assets/icons/clock.svg";
 import graduationIcon from "../assets/icons/graduationCap.svg";
 import inspectionIcon from "../assets/icons/inspection.svg";
 import groupIcon from "../assets/icons/group.svg";
 import clipBoardIcon from "../assets/icons/clipboard.svg";
-import fotoMariana from "../assets/cases/mariana.jpg";
-import fotoAndre from "../assets/cases/andre.jpg";
-import fotoEduardo from "../assets/cases/eduardo.jpg";
+import fotoMariana from "../assets/cases/mariana.webp";
+import fotoAndre from "../assets/cases/andre.webp";
+import fotoEduardo from "../assets/cases/eduardo.webp";
 import imagemQS from "../assets/imagens/fotoQS.webp";
 import DepoimentoCard from '../components/DepoimentoCard/DepoimentoCard';
+import PageMetadata from '../components/SEO/PageMetadata.jsx';
 
 export const QuemSomos = () => {
   return (
     <main className="pagina-site quem-somos-page">
+      <PageMetadata
+        title="Quem Somos | Expand Jr. – Empresa Júnior de RI da UFRJ"
+        description="Há mais de 10 anos, a Expand Jr. ajuda empresas brasileiras a se internacionalizar com rigor técnico e preços acessíveis. Conheça a equipe."
+        breadcrumbs={[
+          { name: 'Início', path: '/' },
+          { name: 'Quem Somos', path: '/quem-somos' },
+        ]}
+      />
       <FundoAnimado />
 
       {/* ===== HERO ===== */}
@@ -26,7 +34,7 @@ export const QuemSomos = () => {
           <div className="site-painel quem-somos-hero site-anima">
             <div className="quem-somos-texto">
               <span className="site-eyebrow quem-somos-selo">
-                EXPAND JR. · UFRJ
+                Expand Jr. · UFRJ
               </span>
               <h1>
                 Quem <span className="site-realce">somos</span>
@@ -131,9 +139,7 @@ export const QuemSomos = () => {
       <section className="site-section site-section--fim cases-sucesso-section" aria-labelledby="cases-titulo">
         <div className="site-wrap">
           <div className="site-cabecalho cases-sucesso-titulo">
-            <h2 id="cases-titulo">
-              Depoimentos <span className="site-realce"></span>
-            </h2>
+            <h2 id="cases-titulo">Depoimentos</h2>
           </div>
 
           <div className="cases-sucesso-grid">
