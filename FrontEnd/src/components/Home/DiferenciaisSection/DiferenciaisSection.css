@@ -28,9 +28,13 @@
 
 .home-diferenciais-title-logo {
   display: inline-block;
+  align-self: center;
+  vertical-align: middle;
+  transform: translateY(7px);
   width: auto;
   height: clamp(1.4rem, 3.2vw, 2.2rem);
   max-width: 70vw;
+  object-fit: contain;
 }
 
 .home-page .home-diferenciais-title-mark {
