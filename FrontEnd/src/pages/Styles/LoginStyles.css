@@ -197,6 +197,17 @@
   font-size: 14px;
 }
 
+.login-page .recuperacao-info,
+.login-page .recuperacao-mensagem {
+  margin: 0;
+  color: #21244d;
+  line-height: 1.5;
+}
+
+.login-page .recuperacao-erro {
+  color: #dc2626;
+}
+
 /* ===== Responsividade (sempre no final do arquivo) ===== */
 
 @media (max-width: 768px) {
