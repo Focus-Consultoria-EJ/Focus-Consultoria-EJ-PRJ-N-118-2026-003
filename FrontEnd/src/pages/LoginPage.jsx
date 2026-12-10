@@ -4,7 +4,7 @@ import './Styles/index.css';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, LogOut } from 'lucide-react';
-import logo from '../assets/ExpandBranco.png';
+import logo from '../assets/ExpandBranco.webp';
 import { loginBlog, logoutBlog } from '../services/BlogAuthService.js';
 
 function LoginPage() {

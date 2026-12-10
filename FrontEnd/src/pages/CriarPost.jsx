@@ -1,5 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
+import { Markdown } from '@tiptap/markdown';
+import Image from '@tiptap/extension-image';
+import { TableKit } from '@tiptap/extension-table';
 
 import Sidebar from '../components/Sidebar/Sidebar';
 import MarkdownPreview from '../components/MarkdownPreview/MarkdownPreview.jsx';
@@ -28,23 +33,7 @@ import {
   Link as LinkIcon,
 } from 'lucide-react';
 
-import { actions } from '../utils/markdownActions.js';
-
 const USER_EMAIL = 'usuario@exemplo.com';
-
-const PLACEHOLDER = `Escreva o artigo em Markdown.
-
-## Subtítulo
-### Subtítulo menor
-
-**negrito**, *itálico*, [link](https://exemplo.com)
-
-- item de lista
-1. item numerado
-
-> citação
-
-![legenda da imagem](https://url-da-imagem.jpg)`;
 
 // Ícones SVG
 function Icon({ children }) {
@@ -387,59 +376,77 @@ function CoverImageCard({
   );
 }
 
-// Ferramentas Markdown
+// Ferramentas de formatação
 const TOOLS = [
   {
     id: 'h2',
     label: 'Subtítulo',
-    hint: '##',
+    hint: 'Aplicar subtítulo',
     icon: Heading2,
   },
   {
     id: 'h3',
     label: 'Subtítulo menor',
-    hint: '###',
+    hint: 'Aplicar subtítulo menor',
     icon: Heading3,
   },
   {
     id: 'bold',
     label: 'Negrito',
-    hint: '**texto**',
+    hint: 'Aplicar negrito',
     icon: Bold,
   },
   {
     id: 'italic',
     label: 'Itálico',
-    hint: '*texto*',
+    hint: 'Aplicar itálico',
     icon: Italic,
   },
   {
     id: 'ul',
     label: 'Lista com marcadores',
-    hint: '-',
+    hint: 'Inserir lista com marcadores',
     icon: List,
   },
   {
     id: 'ol',
     label: 'Lista numerada',
-    hint: '1.',
+    hint: 'Inserir lista numerada',
     icon: ListOrdered,
   },
   {
     id: 'quote',
     label: 'Citação',
-    hint: '>',
+    hint: 'Inserir citação',
     icon: Quote,
   },
   {
     id: 'link',
     label: 'Link',
-    hint: '[texto](url)',
+    hint: 'Inserir ou remover link',
     icon: LinkIcon,
   },
 ];
 
-function EditorToolbar({ onAction }) {
+function EditorToolbar({ editor, onAction }) {
+  const activeTools = useEditorState({
+    editor,
+    selector: ({ editor: currentEditor }) => ({
+      h2: currentEditor.isActive('heading', { level: 2 }),
+      h3: currentEditor.isActive('heading', { level: 3 }),
+      bold: currentEditor.isActive('bold'),
+      italic: currentEditor.isActive('italic'),
+      ul: currentEditor.isActive('bulletList'),
+      ol: currentEditor.isActive('orderedList'),
+      quote: currentEditor.isActive('blockquote'),
+      link: currentEditor.isActive('link'),
+    }),
+  });
+
+  function ferramentaAtiva(id) {
+    return activeTools?.[id] ?? false;
+  }
+
   return (
     <div
       className="criar-post-toolbar"
@@ -451,9 +458,15 @@ function EditorToolbar({ onAction }) {
           <button
             key={id}
             type="button"
-            className="criar-post-tool"
+            className={
+              ferramentaAtiva(id)
+                ? 'criar-post-tool active'
+                : 'criar-post-tool'
+            }
             aria-label={label}
-            title={`${label} (${hint})`}
+            aria-pressed={ferramentaAtiva(id)}
+            title={hint}
+            onMouseDown={(event) => event.preventDefault()}
             onClick={() => onAction(id)}
           >
             <ToolIcon
@@ -502,7 +515,34 @@ export default function CriarPost() {
   const [scheduling, setScheduling] = useState(false);
   const [scheduledDate, setScheduledDate] = useState('');
 
-  const textareaRef = useRef(null);
+  const editor = useEditor({
+    extensions: [StarterKit, Image, TableKit, Markdown],
+    content: '',
+    contentType: 'markdown',
+    onUpdate: ({ editor: currentEditor }) => {
+      setContent(currentEditor.getMarkdown());
+    },
+    editorProps: {
+      attributes: {
+        id: 'criar-post-form',
+        class: 'criar-post-rich-editor',
+        'aria-label': 'Conteúdo do post',
+      },
+    },
+  });
+
+  useEffect(() => {
+    if (!editor || editor.getMarkdown() === content) return;
+
+    editor.commands.setContent(content, {
+      contentType: 'markdown',
+      emitUpdate: false,
+    });
+  }, [content, editor]);
+
+  useEffect(() => {
+    editor?.setEditable(!saving);
+  }, [editor, saving]);
 
   useEffect(() => {
     let ativo = true;
@@ -658,100 +698,62 @@ export default function CriarPost() {
     });
   }
 
-  
-function applyAction(actionId) {
-  const textarea = textareaRef.current;
+  function applyAction(actionId) {
+    if (!editor) return;
 
-  if (!textarea) return;
+    const chain = editor.chain().focus();
 
-  const action = actions[actionId];
+    switch (actionId) {
+      case 'h2':
+        chain.toggleHeading({ level: 2 }).run();
+        break;
+      case 'h3':
+        chain.toggleHeading({ level: 3 }).run();
+        break;
+      case 'bold':
+        chain.toggleBold().run();
+        break;
+      case 'italic':
+        chain.toggleItalic().run();
+        break;
+      case 'ul':
+        chain.toggleBulletList().run();
+        break;
+      case 'ol':
+        chain.toggleOrderedList().run();
+        break;
+      case 'quote':
+        chain.toggleBlockquote().run();
+        break;
+      case 'link': {
+        if (editor.isActive('link')) {
+          chain.extendMarkRange('link').unsetLink().run();
+          break;
+        }
 
-  if (!action) return;
+        const endereco = window.prompt('Informe o endereço do link:', 'https://');
+        if (!endereco?.trim()) break;
 
-  const start = textarea.selectionStart;
-  const end = textarea.selectionEnd;
+        let url;
+        try {
+          url = new URL(endereco.trim());
+        } catch {
+          setError('Informe um endereço de link válido.');
+          break;
+        }
 
-  const result = action(content, start, end);
+        if (!['http:', 'https:', 'mailto:'].includes(url.protocol)) {
+          setError('O link deve começar com http://, https:// ou mailto:.');
+          break;
+        }
 
-  setContent(result.text);
-
-  requestAnimationFrame(() => {
-    textarea.focus();
-
-    textarea.setSelectionRange(
-      result.selStart,
-      result.selEnd
-    );
-  });
-}
-
-
-function handleEditorKeyDown(event) {
-  if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
-
-  const textarea = event.currentTarget;
-  const start = textarea.selectionStart;
-  const end = textarea.selectionEnd;
-
-  const lineStart =
-    start === 0 ? 0 : content.lastIndexOf('\n', start - 1) + 1;
-
-  const currentLine = content.slice(lineStart, start);
-
-  const orderedList = currentLine.match(/^(\d+)\. (.*)$/);
-  const unorderedList = currentLine.match(/^- (.*)$/);
-  const quote = currentLine.match(/^> (.*)$/);
-
-  let prefix = '';
-  let itemText = '';
-
-  if (orderedList) {
-    prefix = `${Number(orderedList[1]) + 1}. `;
-    itemText = orderedList[2];
-  } else if (unorderedList) {
-    prefix = '- ';
-    itemText = unorderedList[1];
-  } else if (quote) {
-    prefix = '> ';
-    itemText = quote[1];
-  } else {
-    return;
+        chain.setLink({ href: url.href }).run();
+        break;
+      }
+      default:
+        break;
+    }
   }
-
-  event.preventDefault();
-
-  let newContent;
-  let cursorPosition;
-
-  if (!itemText.trim()) {
-    newContent =
-      content.slice(0, lineStart) +
-      content.slice(end);
-
-    cursorPosition = lineStart;
-  } else {
-    const insertion = '\n' + prefix;
-
-    newContent =
-      content.slice(0, start) +
-      insertion +
-      content.slice(end);
-
-    cursorPosition = start + insertion.length;
-  }
-
-  setContent(newContent);
-
-  requestAnimationFrame(() => {
-    textarea.focus();
-    textarea.setSelectionRange(
-      cursorPosition,
-      cursorPosition
-    );
-  });
-}
-
-
 
   function removerCapa() {
     setArquivoCapa(null);
@@ -973,7 +975,7 @@ function handleEditorKeyDown(event) {
                         setTab('escrever')
                       }
                     >
-                      Escrever
+                      Editar
                     </button>
 
                     <button
@@ -1002,9 +1004,7 @@ function handleEditorKeyDown(event) {
                     role="tabpanel"
                     aria-labelledby="tab-escrever"
                   >
-                    <EditorToolbar
-                      onAction={applyAction}
-                    />
+                    <EditorToolbar editor={editor} onAction={applyAction} />
 
                     <label
                       className="criar-post-sr-only"
@@ -1013,18 +1013,7 @@ function handleEditorKeyDown(event) {
                       Conteúdo
                     </label>
 
-                    <textarea
-                      ref={textareaRef}
-                      id="criar-post-form"
-                      className="criar-post-textarea"
-                      placeholder={PLACEHOLDER}
-                      value={content}
-                      onChange={(e) =>
-                        setContent(e.target.value)
-                      }
-                      onKeyDown={handleEditorKeyDown}
-                      disabled={saving}
-                    />
+                    <EditorContent editor={editor} />
                   </div>
                 ) : (
                   <div
@@ -1045,13 +1034,8 @@ function handleEditorKeyDown(event) {
 
                 <div className="criar-post-editor-footer">
                   <p>
-                    Aceita Markdown:{' '}
-                    <code>##</code> subtítulo,{' '}
-                    <code>**negrito**</code>,{' '}
-                    <code>*itálico*</code>, - lista,{' '}
-                    <code>1.</code> numerada,{' '}
-                    <code>[texto](link)</code>, &gt;
-                    citação, tabelas e imagens.
+                    Use a barra de ferramentas para formatar o texto.
+                    O conteúdo é salvo com a formatação aplicada.
                   </p>
 
                   <p>Palavras: {words}</p>

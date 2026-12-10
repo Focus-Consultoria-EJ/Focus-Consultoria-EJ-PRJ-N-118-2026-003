@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ServicesSection.css';
-import imagem1 from '../../../assets/imagens/img1.jpg';
-import imagem2 from '../../../assets/imagens/img2.jpg';
-import imagem3 from '../../../assets/imagens/img3.jpg';
-import imagem4 from '../../../assets/imagens/img4.jpg';
-import imagem6 from '../../../assets/imagens/img5.jpg';
-import imagem12 from '../../../assets/imagens/img6.png';
-import imagem7 from '../../../assets/imagens/img7.png';
-import imagem5 from '../../../assets/imagens/img8.png';
-import imagem9 from '../../../assets/imagens/img9.jpg';
-import imagem11 from '../../../assets/imagens/img10.png';
-import imagem10 from '../../../assets/imagens/img11.png';
-import imagem13 from '../../../assets/imagens/img12.png';
-import imagem8 from '../../../assets/imagens/img13.png';
+import imagem1 from '../../../assets/imagens/img1.webp';
+import imagem2 from '../../../assets/imagens/img2.webp';
+import imagem3 from '../../../assets/imagens/img3.webp';
+import imagem4 from '../../../assets/imagens/img4.webp';
+import imagem6 from '../../../assets/imagens/img5.webp';
+import imagem12 from '../../../assets/imagens/img6.webp';
+import imagem7 from '../../../assets/imagens/img7.webp';
+import imagem5 from '../../../assets/imagens/img8.webp';
+import imagem9 from '../../../assets/imagens/img9.webp';
+import imagem11 from '../../../assets/imagens/img10.webp';
+import imagem10 from '../../../assets/imagens/img11.webp';
+import imagem13 from '../../../assets/imagens/img12.webp';
+import imagem8 from '../../../assets/imagens/img13.webp';
 
 const TITULO_INICIO = 'Nossos';
 const TITULO_REALCE = 'serviços';
@@ -31,7 +31,7 @@ const SERVICOS = [
     id: 2,
     titulo: 'Planejamento Logístico Nacional',
     descricao: 'Planejamento de transporte e distribuição de produtos dentro do território brasileiro.',
-    categorias: ['nacional', 'cpf'],
+    categorias: ['nacional', 'cnpj'],
     imagem: imagem2,
   },
   {
@@ -88,28 +88,28 @@ const SERVICOS = [
   {
     id: 10,
     titulo: 'Prospecção Nacional',
-    descricao: 'Identificação e contrato com poteciais compradores e parceiros no Brasil, para gerar novas oportunidades de  negócio e fortalecer sua atuação no mercado nacional.',
+    descricao: 'Identificação e contato com potenciais compradores e parceiros no Brasil para gerar novas oportunidades de negócio e fortalecer sua atuação no mercado nacional.',
     categorias: ['nacional', 'cnpj'],
     imagem: imagem10,
   },
   {
     id: 11,
     titulo: 'Prospecção Internacional',
-    resumo: 'Identificação e contrato com poteciais compradores e parceiros no exterior, para gerar oportunidades reais de  negócios e expandir a atuação internacional.',
+    descricao: 'Identificação e contato com potenciais compradores e parceiros no exterior para gerar oportunidades de negócio e expandir a atuação internacional.',
     categorias: ['internacional', 'cnpj'],
     imagem: imagem11,
   },
   {
     id: 12,
     titulo: 'Dupla Nacionalidade Italiana',
-    resumo: 'Consulta para organização e orientação no processo de obtenção da cidadania italiana.',
+    descricao: 'Consulta para organização e orientação no processo de obtenção da cidadania italiana.',
     categorias: ['nacional', 'cpf'],
     imagem: imagem12,
   },
   {
     id: 13,
     titulo: 'Estudo e Análise de Mercado Nacional',
-    resumo: 'Análise sobre o setor e o potencial de expansão da empresa dentro do mercado brasileiro.',
+    descricao: 'Análise sobre o setor e o potencial de expansão da empresa dentro do mercado brasileiro.',
     categorias: ['nacional', 'cnpj'],
     imagem: imagem13,
   },
@@ -208,8 +208,12 @@ export default function ServicesSection() {
 
                   <div className="home-servicos-card-bottom">
                     <p className="home-servicos-card-text">{atual.descricao}</p>
-                    <Link className="home-servicos-card-link" to={ROTA_CONTATO}>
-                      Saiba mais
+                    <Link
+                      className="home-servicos-card-link"
+                      to={ROTA_CONTATO}
+                      aria-label={`Fale conosco sobre ${atual.titulo}`}
+                    >
+                      Fale conosco
                     </Link>
                   </div>
                 </div>

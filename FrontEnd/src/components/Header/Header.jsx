@@ -1,7 +1,7 @@
 import './Header.css';
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import logoExpand from '../../assets/ExpandBranco.png';
+import logoExpand from '../../assets/ExpandBranco.webp';
 
 export function Header({ transparente = false }) {
   const [menuAberto, setMenuAberto] = useState(false);

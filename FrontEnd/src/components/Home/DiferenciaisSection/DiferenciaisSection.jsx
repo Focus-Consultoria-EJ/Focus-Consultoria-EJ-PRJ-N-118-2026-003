@@ -1,4 +1,4 @@
-import ExpandAzul from '../../../assets/expandJRLogoAzul 1.png';
+import ExpandAzul from '../../../assets/expandJRLogoAzul 1.webp';
 import './DiferenciaisSection.css';
 
 const TITULO = 'Por que escolher a';
@@ -31,7 +31,7 @@ export default function DiferenciaisSection() {
     <section className="home-diferenciais" aria-labelledby="home-diferenciais-title">
       <h2 id="home-diferenciais-title" className="home-diferenciais-title">
         <span>{TITULO}</span>
-        <img className="home-diferenciais-title-logo" src={ExpandAzul} alt="Expand Jr" /> 
+        <img className="home-diferenciais-title-logo" src={ExpandAzul} alt="Expand Jr." />
         <span className="home-diferenciais-title-mark">?</span>
       </h2>
 

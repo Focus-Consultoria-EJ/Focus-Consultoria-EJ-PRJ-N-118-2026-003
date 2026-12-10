@@ -2,7 +2,7 @@ import './Styles/BlogStyles.css';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
-import blogFeatured from '../assets/imagens/blog-featured.jpg';
+import blogFeatured from '../assets/imagens/blog-featured.webp';
 import blogHeroPanda from '../assets/imagens/blog-hero-panda.webp';
 
 import { listarPostsPublicados } from '../services/BlogService.js';
@@ -10,6 +10,7 @@ import {
   listarCategorias,
   obterUrlCapa
 } from '../services/PostsService.js';
+import PageMetadata from '../components/SEO/PageMetadata.jsx';
 
 function formatarData(data) {
   if (!data) return '';
@@ -98,6 +99,14 @@ function Blog() {
 
   return (
     <main className="blog-page">
+      <PageMetadata
+        title="Blog de Comércio Exterior e Geopolítica | Expand Jr."
+        description="Artigos sobre relações internacionais, geopolítica, comércio exterior e tendências de mercado, escritos pela equipe da Expand Jr."
+        breadcrumbs={[
+          { name: 'Início', path: '/' },
+          { name: 'Blog', path: '/blog' },
+        ]}
+      />
       {/* ===== BACKGROUND ANIMADO ===== */}
       <div className="blog-bg" aria-hidden="true">
         <div className="blog-bg-fixed">
@@ -118,10 +127,7 @@ function Blog() {
             <div className="blog-hero-texto">
               <span className="blog-eyebrow">Blog</span>
               <h1>
-                Veja mais sobre{' '}
-                <span className="texto-colorido">
-                  nosso Blog!
-                </span>
+                Comércio Exterior e Relações Internacionais
               </h1>
 
               <p className="blog-lead">

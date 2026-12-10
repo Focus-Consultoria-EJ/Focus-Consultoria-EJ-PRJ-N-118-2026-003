@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import './CasesSection.css';
-import fotoMariana from '../../../assets/cases/mariana.jpg';
-import fotoAndre from '../../../assets/cases/andre.jpg';
-import fotoEduardo from '../../../assets/cases/eduardo.jpg';
+import fotoMariana from '../../../assets/cases/mariana.webp';
+import fotoAndre from '../../../assets/cases/andre.webp';
+import fotoEduardo from '../../../assets/cases/eduardo.webp';
 
 const TITULO_INICIO = 'Depoimentos';
 const TITULO_REALCE = '';

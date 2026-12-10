@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import ExpandBranco from '../../assets/ExpandBranco.png';
+import ExpandBranco from '../../assets/ExpandBranco.webp';
 import './Sidebar.css';
 
 function ListIcon() {
@@ -76,7 +76,7 @@ export default function Sidebar({ userEmail, onLogout}) {
     return (
         <aside className="app-sidebar">
             <div className="app-sidebar-logo">
-                <img src={ExpandBranco} alt="Expand Jr" />
+                <img src={ExpandBranco} alt="Expand Jr." />
             </div>
 
             <nav className="app-sidebar-nav" aria-label="Navegação de posts">
