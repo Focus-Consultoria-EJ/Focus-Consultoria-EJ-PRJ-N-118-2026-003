@@ -1,0 +1,89 @@
+/* ==========================================================
+   RESULTADOS — grade de números grandes em cartões brancos
+   (igual à seção Resultados de Quem Somos)
+   ========================================================== */
+
+.home-resultados {
+  width: 100%;
+  padding-top: var(--home-espaco);
+}
+
+.home-resultados-container {
+  width: var(--home-largura);
+  margin-inline: auto;
+}
+
+.home-page .home-resultados-title {
+  margin-bottom: clamp(18px, 3vw, 28px);
+  color: #ffffff;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.home-resultados-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2.2vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-resultados-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(26px, 3vw, 36px) 18px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-resultados-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+.home-resultados-icon {
+  display: block;
+  width: 68px;
+  height: 68px;
+  padding: 15px;
+  margin-bottom: 6px;
+  background: var(--fundo-claro);
+  border-radius: 50%;
+  color: var(--azul);
+}
+
+.home-page .home-resultados-number {
+  color: var(--azul);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.home-page .home-resultados-label {
+  max-width: 22ch;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 1023px) {
+  .home-resultados-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .home-resultados-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

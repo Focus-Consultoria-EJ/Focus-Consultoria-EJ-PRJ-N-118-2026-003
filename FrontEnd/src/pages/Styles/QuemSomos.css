@@ -1,0 +1,219 @@
+/* ==========================================================
+   QUEM SOMOS — usa o tema compartilhado (Tema.css)
+   ========================================================== */
+
+.quem-somos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(20px, 3vw, 40px);
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.quem-somos-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: clamp(28px, 4vw, 52px);
+}
+
+.quem-somos-imagem {
+  align-self: end;
+  justify-self: center;
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+}
+
+/* ---------- POR QUE ESCOLHER ---------- */
+
+.porque-painel {
+  padding: clamp(24px, 4vw, 48px);
+  background: var(--fundo-claro);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-hover);
+}
+
+.porque-titulo-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.porque-titulo-container h2 {
+  color: var(--navy-escuro);
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+}
+
+.porque-titulo-container img {
+  width: clamp(160px, 26vw, 250px);
+  height: auto;
+}
+
+.porque-titulo-container .interrogacao {
+  margin-left: -8px;
+  color: var(--azul);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+  counter-reset: motivo;
+}
+
+.card-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 340px;
+  padding: 34px 24px 30px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--azul);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-item::before {
+  counter-increment: motivo;
+  content: '0' counter(motivo);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--azul);
+}
+
+.card-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+.card-item h3 {
+  color: var(--navy-escuro);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.card-item p {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+/* ---------- RESULTADOS (grid 3 x 2) ---------- */
+
+.resultados-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.resultado-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 18px;
+  text-align: center;
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.resultado-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+/* os ícones são brancos: o círculo azul garante o contraste */
+.resultado-item img {
+  width: 72px;
+  height: 72px;
+  padding: 16px;
+  margin-bottom: 6px;
+  object-fit: contain;
+  background: var(--azul);
+  border-radius: 50%;
+}
+
+.resultado-item h3 {
+  color: var(--azul);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.resultado-item p {
+  font-size: 1.02rem;
+  line-height: 1.4;
+  color: var(--texto-suave);
+}
+
+/* ---------- CASES ---------- */
+
+.cases-sucesso-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ==========================================================
+   RESPONSIVIDADE
+   ========================================================== */
+
+@media (max-width: 1099px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-item {
+    min-height: 260px;
+  }
+
+  .cases-sucesso-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .quem-somos-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .quem-somos-texto {
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .resultados-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-item {
+    min-height: 0;
+  }
+
+  .porque-painel {
+    border-radius: var(--raio);
+  }
+}

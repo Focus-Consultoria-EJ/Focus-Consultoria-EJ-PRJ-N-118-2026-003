@@ -1,0 +1,213 @@
+/* ==========================================================
+   BLOG — último artigo em painel escuro (mesmo painel do Blog)
+   ========================================================== */
+
+.home-blog {
+  width: 100%;
+  padding-top: var(--home-espaco);
+  /* afasta o card do rodapé */
+  padding-bottom: var(--home-espaco);
+}
+
+.home-blog-container {
+  width: var(--home-largura);
+  margin-inline: auto;
+}
+
+.home-page .home-blog-title {
+  margin-bottom: clamp(18px, 3vw, 28px);
+  color: #ffffff;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.home-blog-latest {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(22px, 4vw, 48px);
+  row-gap: 14px;
+  padding: clamp(16px, 2.4vw, 26px);
+  color: #ffffff;
+  background: linear-gradient(
+    115deg,
+    rgba(9, 13, 38, 0.94) 0%,
+    rgba(15, 22, 56, 0.88) 60%,
+    rgba(22, 48, 108, 0.78) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--raio-grande);
+  box-shadow: 0 24px 60px rgba(7, 11, 32, 0.32);
+}
+
+.home-page .home-blog-latest-label {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  padding-top: clamp(4px, 1.5vw, 16px);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.home-blog-latest-image {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  border-radius: var(--raio);
+  object-fit: cover;
+  background-color: #1a3d73;
+}
+
+.home-page .home-blog-latest-title {
+  grid-column: 2;
+  grid-row: 2;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.home-blog-latest-footer {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: clamp(4px, 1.5vw, 16px);
+}
+
+.home-blog-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--azul);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.home-page .home-blog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--azul-claro);
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.home-page .home-blog-link::after {
+  content: '→';
+  transition: transform 0.2s ease;
+}
+
+.home-page .home-blog-link:hover {
+  color: #ffffff;
+}
+
+.home-page .home-blog-link:hover::after {
+  transform: translateX(4px);
+}
+
+.home-page .home-blog-link:focus-visible {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (max-width: 860px) {
+  .home-blog-latest {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    padding: 18px 18px 22px;
+    border-radius: var(--raio);
+  }
+
+  .home-page .home-blog-latest-label,
+  .home-blog-latest-image,
+  .home-page .home-blog-latest-title,
+  .home-blog-latest-footer {
+    grid-column: 1;
+    grid-row: auto;
+    padding-block: 0;
+  }
+
+  .home-blog-latest-image {
+    height: auto;
+    min-height: 0;
+    max-height: 340px;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* =========================================
+   CATEGORIAS DO ARTIGO
+   ========================================= */
+
+.home-blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.home-blog-tag {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.home-blog-latest-title {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ESTADOS DE CARREGAMENTO, ERRO E LISTA VAZIA
+   ========================================= */
+
+.home-blog-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 220px;
+  padding: 32px;
+
+  color: #ffffff;
+  text-align: center;
+
+  background: linear-gradient(
+    115deg,
+    rgba(9, 13, 38, 0.94) 0%,
+    rgba(15, 22, 56, 0.88) 60%,
+    rgba(22, 48, 108, 0.78) 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--raio-grande);
+
+  box-shadow: 0 24px 60px rgba(7, 11, 32, 0.32);
+}
+
+.home-blog-feedback p {
+  margin: 0;
+  line-height: 1.6;
+}

@@ -1,122 +1,67 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import LoginPage from './pages/LoginPage.jsx'
+import AdminLogin from './pages/AdminLogin.jsx'
+import AdminPage from './pages/AdminPage.jsx'
+import GeralPosts from './pages/GeralPosts.jsx'
+import { QuemSomos } from './pages/QuemSomos.jsx'
+import Solucoes from './pages/Solucoes.jsx'
+import Contato from './pages/Contato.jsx'
+import Blog from './pages/Blog.jsx'
+import Artigo from './pages/Artigo.jsx'
+import PaginaInicial from './pages/PaginaInicial.jsx'
+import CriarPost from './pages/CriarPost.jsx'
+import ModeracaoComentarios from './pages/ModeracaoComentarios.jsx';
+import { Header } from './components/Header/Header.jsx'
+import { Footer } from './components/Footer/Footer.jsx'
+import AdminProtectedRoute from './components/Admin/AdminProtectedRoute.jsx'
 
-function App() {
-  const [count, setCount] = useState(0)
+import {
+  createBrowserRouter,
+  Outlet,
+  RouterProvider
+} from 'react-router-dom'
 
+function PublicLayout() {
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <Header />
+      <Outlet />
+      <Footer />
     </>
-  )
+  );
 }
 
-export default App
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <PublicLayout />,
+    children: [
+      { index: true, element: <PaginaInicial /> },
+      { path: 'quem-somos', element: <QuemSomos /> },
+      { path: 'solucoes', element: <Solucoes /> },
+      { path: 'blog', element: <Blog /> },
+      { path: 'blog/:slug', element: <Artigo /> },
+      { path: 'contato', element: <Contato /> },
+    ],
+  },
+  { path: '/login', element: <LoginPage /> },
+  { path: '/admin-login', element: <AdminLogin /> },
+  {
+    element: <AdminProtectedRoute />,
+    children: [
+      { path: '/admin-page', element: <AdminPage /> },
+    ],
+  },
+  { path: '/geral-posts', element: <GeralPosts /> },
+  {
+    path: '/geral-posts/:id/comentarios',
+    element: <ModeracaoComentarios />,
+  },
+  { path: '/criar-post', element: <CriarPost /> },
+  { path: '/editar-post/:id', element: <CriarPost /> },
+]);
+
+function App() {
+  return <RouterProvider router={router} />;
+}
+
+export default App;
