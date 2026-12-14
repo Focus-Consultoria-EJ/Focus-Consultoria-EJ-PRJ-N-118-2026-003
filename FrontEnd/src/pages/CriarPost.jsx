@@ -672,7 +672,7 @@ export default function CriarPost() {
     const semCategoria = categories.find(
       (item) =>
         item.nome.trim().toLowerCase() ===
-        'sem categoria'
+        'temas diversos'
     );
 
     setSelectedCategories((atual) => {
