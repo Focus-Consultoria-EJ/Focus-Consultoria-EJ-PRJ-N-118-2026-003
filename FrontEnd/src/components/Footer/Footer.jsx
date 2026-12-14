@@ -44,6 +44,9 @@ export function Footer() {
 
       <div className="footer-bottom">
         <p>© 2026 Expand Jr. Todos os direitos reservados.</p>
+        <Link className="footer-privacy-link" to="/politica-de-privacidade">
+          Política de Privacidade
+        </Link>
       </div>
     </footer>
   );

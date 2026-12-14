@@ -1,0 +1,277 @@
+.privacidade-page {
+  width: 100%;
+  background-color: var(--bg, #f4f9f8);
+  color: var(--secondary-color, #1a202c);
+}
+
+/* Banner principal */
+
+.privacidade-page .privacidade-hero {
+  background: linear-gradient(
+    135deg,
+    #21244d 0%,
+    #232650 65%,
+    #34396b 100%
+  );
+  padding: 80px 32px;
+  color: #ffffff;
+}
+
+.privacidade-page .privacidade-hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.privacidade-page .privacidade-label {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  color: #c4cbe7;
+}
+
+.privacidade-page .privacidade-hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0 0 18px;
+}
+
+.privacidade-page .privacidade-hero p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #e0e3f0;
+  max-width: 650px;
+}
+
+/* Layout principal */
+
+.privacidade-page .privacidade-container {
+  max-width: 1264px;
+  margin: 0 auto;
+  padding: 56px 32px 80px;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+/* Índice lateral */
+
+.privacidade-page .privacidade-sidebar {
+  position: sticky;
+  top: 120px;
+  background-color: #ffffff;
+  border: 1px solid #e1e6eb;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.privacidade-page .privacidade-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.privacidade-page .privacidade-sidebar h2 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #232650;
+  margin-bottom: 8px;
+}
+
+.privacidade-page .privacidade-sidebar a {
+  color: #555d70;
+  font-size: 13px;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.privacidade-page .privacidade-sidebar a:hover {
+  color: #008fbd;
+}
+
+/* Conteúdo da política */
+
+.privacidade-page .privacidade-content {
+  min-width: 0;
+  padding: 40px 48px;
+  background-color: #ffffff;
+  border: 1px solid #e1e6eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(35, 38, 80, 0.04);
+}
+
+.privacidade-page .privacidade-content section {
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid #e6e9ef;
+  scroll-margin-top: 130px;
+}
+
+.privacidade-page .privacidade-content section:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.privacidade-page .privacidade-content h2 {
+  color: #232650;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.privacidade-page .privacidade-content h3 {
+  color: #232650;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 24px 0 12px;
+}
+
+.privacidade-page .privacidade-content p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #4b5563;
+  margin-bottom: 16px;
+}
+
+.privacidade-page .privacidade-content ul {
+  padding-left: 24px;
+  margin: 16px 0 24px;
+}
+
+.privacidade-page .privacidade-content li {
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.privacidade-page .privacidade-content li::marker {
+  color: #232650;
+}
+
+.privacidade-page .privacidade-content strong {
+  color: #232650;
+  font-weight: 600;
+}
+
+.privacidade-page .privacidade-content a {
+  color: #007da5;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.privacidade-page .privacidade-content a:hover {
+  color: #232650;
+}
+
+/* Caixa de contato */
+
+.privacidade-page .privacidade-contato {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #f4f9f8;
+  border-left: 4px solid #232650;
+  border-radius: 6px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.privacidade-page .privacidade-contato span {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+/* Acessibilidade */
+
+.privacidade-page a:focus-visible {
+  outline: 2px solid #008fbd;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Tablets */
+
+@media (max-width: 900px) {
+  .privacidade-page .privacidade-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 32px 24px 56px;
+  }
+
+  .privacidade-page .privacidade-sidebar {
+    position: static;
+  }
+
+  .privacidade-page .privacidade-sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .privacidade-page .privacidade-sidebar h2 {
+    grid-column: 1 / -1;
+  }
+
+  .privacidade-page .privacidade-content {
+    padding: 32px;
+  }
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+  .privacidade-page .privacidade-hero {
+    padding: 48px 20px;
+  }
+
+  .privacidade-page .privacidade-hero p {
+    font-size: 14px;
+  }
+
+  .privacidade-page .privacidade-container {
+    padding: 24px 16px 40px;
+  }
+
+  .privacidade-page .privacidade-sidebar {
+    padding: 20px;
+  }
+
+  .privacidade-page .privacidade-sidebar nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .privacidade-page .privacidade-content {
+    padding: 24px 20px;
+  }
+
+  .privacidade-page .privacidade-content h2 {
+    font-size: 20px;
+  }
+
+  .privacidade-page .privacidade-content h3 {
+    font-size: 16px;
+  }
+
+  .privacidade-page .privacidade-content p,
+  .privacidade-page .privacidade-content li {
+    font-size: 14px;
+  }
+
+  .privacidade-page .privacidade-contato {
+    padding: 18px;
+  }
+}
