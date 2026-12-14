@@ -1,122 +1,93 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { lazy, Suspense } from 'react';
+import { Header } from './components/Header/Header.jsx'
+import { Footer } from './components/Footer/Footer.jsx'
+import PageMetadata from './components/SEO/PageMetadata.jsx';
+import NotFound from './pages/NotFound.jsx';
 
-function App() {
-  const [count, setCount] = useState(0)
+import {
+  createBrowserRouter,
+  Outlet,
+  RouterProvider
+} from 'react-router-dom'
 
+const LoginPage = lazy(() => import('./pages/LoginPage.jsx'));
+const AdminLogin = lazy(() => import('./pages/AdminLogin.jsx'));
+const AdminPage = lazy(() => import('./pages/AdminPage.jsx'));
+const GeralPosts = lazy(() => import('./pages/GeralPosts.jsx'));
+const QuemSomos = lazy(() => import('./pages/QuemSomos.jsx').then((module) => ({
+  default: module.QuemSomos,
+})));
+const Solucoes = lazy(() => import('./pages/Solucoes.jsx'));
+const Contato = lazy(() => import('./pages/Contato.jsx'));
+const Blog = lazy(() => import('./pages/Blog.jsx'));
+const Artigo = lazy(() => import('./pages/Artigo.jsx'));
+const PaginaInicial = lazy(() => import('./pages/PaginaInicial.jsx'));
+const CriarPost = lazy(() => import('./pages/CriarPost.jsx'));
+const ModeracaoComentarios = lazy(() => import('./pages/ModeracaoComentarios.jsx'));
+const RecuperarSenha = lazy(() => import('./pages/RecuperarSenha.jsx'));
+const RedefinirSenha = lazy(() => import('./pages/RedefinirSenha.jsx'));
+const AdminProtectedRoute = lazy(() => import('./components/Admin/AdminProtectedRoute.jsx'));
+
+function PublicLayout() {
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <Header />
+      <Outlet />
+      <Footer />
     </>
-  )
+  );
 }
 
-export default App
+function NoIndexLayout() {
+  return (
+    <>
+      <PageMetadata noindex />
+      <Outlet />
+    </>
+  );
+}
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <PublicLayout />,
+    children: [
+      { index: true, element: <PaginaInicial /> },
+      { path: 'quem-somos', element: <QuemSomos /> },
+      { path: 'solucoes', element: <Solucoes /> },
+      { path: 'blog', element: <Blog /> },
+      { path: 'blog/:slug', element: <Artigo /> },
+      { path: 'contato', element: <Contato /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+  {
+    element: <NoIndexLayout />,
+    children: [
+      { path: '/login', element: <LoginPage /> },
+      { path: '/admin-login', element: <AdminLogin /> },
+      { path: '/esqueci-senha', element: <RecuperarSenha /> },
+      { path: '/redefinir-senha', element: <RedefinirSenha /> },
+      {
+        element: <AdminProtectedRoute />,
+        children: [
+          { path: '/admin-page', element: <AdminPage /> },
+        ],
+      },
+      { path: '/geral-posts', element: <GeralPosts /> },
+      { path: '/geral-posts/:id/comentarios', element: <ModeracaoComentarios /> },
+      { path: '/criar-post', element: <CriarPost /> },
+      { path: '/editar-post/:id', element: <CriarPost /> },
+    ],
+  },
+]);
+
+function App() {
+  return (
+    <Suspense fallback={<p role="status">Carregando página...</p>}>
+      <RouterProvider router={router} />
+    </Suspense>
+  );
+}
+
+export default App;

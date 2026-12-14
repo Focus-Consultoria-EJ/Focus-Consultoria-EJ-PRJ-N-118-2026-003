@@ -1,0 +1,6 @@
+/* ---------- CORES POR CATEGORIA ---------- */
+.blog-page .card-artigo { background: var(--cat-fundo, #fff); border-top: 5px solid var(--cat-cor); }
+.blog-page .card-artigo .chip { background: var(--cat-cor); }
+.blog-page .card-artigo .ler-artigo { color: var(--cat-cor); }
+.blog-page .card-artigo-corpo p,
+.blog-page .card-artigo-rodape time { color: #48516f; }
