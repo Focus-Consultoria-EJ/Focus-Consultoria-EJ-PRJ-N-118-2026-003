@@ -211,7 +211,7 @@
   line-height: 1.5;
 }
 
-/* Editor Markdown */
+/* Editor visual */
 .criar-post-page .criar-post-editor,
 .criar-post-page .criar-post-card {
   min-width: 0;
@@ -289,12 +289,17 @@
   background: #e3e5ec;
 }
 
+.criar-post-page .criar-post-tool.active {
+  background: #e3e5ec;
+  color: #008fc1;
+}
+
 .criar-post-page .criar-post-tool:focus-visible {
   outline: 2px solid #4d75ad;
   outline-offset: -2px;
 }
 
-.criar-post-page .criar-post-textarea,
+.criar-post-page .criar-post-rich-editor,
 .criar-post-page .criar-post-preview {
   display: block;
   width: 100%;
@@ -308,13 +313,58 @@
   line-height: 1.65;
 }
 
-.criar-post-page .criar-post-textarea {
-  resize: vertical;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
+.criar-post-page .criar-post-rich-editor {
+  overflow: auto;
+  cursor: text;
 }
 
-.criar-post-page .criar-post-textarea::placeholder {
-  color: #8b8fa3;
+.criar-post-page .criar-post-rich-editor:focus {
+  outline: none;
+}
+
+.criar-post-page .criar-post-rich-editor p {
+  margin: 0 0 1em;
+}
+
+.criar-post-page .criar-post-rich-editor h2,
+.criar-post-page .criar-post-rich-editor h3 {
+  margin: 1em 0 .5em;
+  color: #252a5a;
+  line-height: 1.35;
+}
+
+.criar-post-page .criar-post-rich-editor ul,
+.criar-post-page .criar-post-rich-editor ol {
+  padding-left: 1.5em;
+}
+
+.criar-post-page .criar-post-rich-editor blockquote {
+  margin: 1em 0;
+  border-left: 3px solid #36a9ce;
+  padding-left: 1em;
+  color: #646b87;
+}
+
+.criar-post-page .criar-post-rich-editor a {
+  color: #008fc1;
+  text-decoration: underline;
+}
+
+.criar-post-page .criar-post-rich-editor img {
+  max-width: 100%;
+  height: auto;
+}
+
+.criar-post-page .criar-post-rich-editor table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.criar-post-page .criar-post-rich-editor th,
+.criar-post-page .criar-post-rich-editor td {
+  border: 1px solid #d8dbe3;
+  padding: 6px 9px;
+  text-align: left;
 }
 
 .criar-post-page .criar-post-preview {
@@ -581,7 +631,7 @@
     font-size: 17px;
   }
 
-  .criar-post-page .criar-post-textarea,
+  .criar-post-page .criar-post-rich-editor,
   .criar-post-page .criar-post-preview {
     height: 320px;
     min-height: 320px;

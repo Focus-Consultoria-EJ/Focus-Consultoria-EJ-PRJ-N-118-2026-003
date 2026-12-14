@@ -1,48 +1,30 @@
-.home-resultados,
-.home-resultados *,
-.home-resultados *::before,
-.home-resultados *::after {
-  box-sizing: border-box;
-}
+/* ==========================================================
+   RESULTADOS — grade de números grandes em cartões brancos
+   (igual à seção Resultados de Quem Somos)
+   ========================================================== */
 
 .home-resultados {
-  position: relative;
-  z-index: 1;
-  margin-top: -16px;
   width: 100%;
-  padding: 73px clamp(16px, 4vw, 32px) 80px;
-  background: linear-gradient(135deg, var(--home-blue, #1870b1) 0%, var(--home-navy-deep, #1f2b57) 100%);
-  color: #ffffff;
-  font-family: 'Poppins', sans-serif;
-  clip-path: polygon(
-    0 4px, 6% 14px, 13% 5px, 20% 15px, 27% 3px, 34% 12px, 41% 4px, 48% 16px, 55% 5px,
-    62% 14px, 69% 2px, 76% 13px, 82% 6px, 89% 16px, 95% 4px, 100% 14px,
-    100% calc(100% - 14px), 95% calc(100% - 4px), 89% calc(100% - 16px), 82% calc(100% - 6px),
-    76% calc(100% - 13px), 69% calc(100% - 2px), 62% calc(100% - 14px), 55% calc(100% - 5px),
-    48% calc(100% - 16px), 41% calc(100% - 4px), 34% calc(100% - 12px), 27% calc(100% - 3px),
-    20% calc(100% - 15px), 13% calc(100% - 5px), 6% calc(100% - 14px), 0 calc(100% - 4px)
-  );
+  padding-top: var(--home-espaco);
 }
 
 .home-resultados-container {
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
+  width: var(--home-largura);
+  margin-inline: auto;
 }
 
-.home-resultados-title {
-  margin: 0 0 clamp(32px, 5vw, 56px);
-  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.5rem);
-  font-weight: 800;
-  text-align: center;
-  text-transform: uppercase;
-  text-shadow: 0 4px 14px rgba(10, 15, 45, 0.35);
+.home-page .home-resultados-title {
+  margin-bottom: clamp(18px, 3vw, 28px);
+  color: #ffffff;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .home-resultados-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2.5vw, 24px);
+  gap: clamp(14px, 2.2vw, 24px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -53,42 +35,45 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(24px, 3vw, 32px) 16px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 20px;
-  background-color: rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  gap: 8px;
+  padding: clamp(26px, 3vw, 36px) 18px;
   text-align: center;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  background: #ffffff;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .home-resultados-item:hover {
-  border-color: rgba(255, 255, 255, 0.4);
-  background-color: rgba(255, 255, 255, 0.12);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
 }
 
 .home-resultados-icon {
   display: block;
-  width: 64px;
-  height: 64px;
-  color: #ffffff;
+  width: 68px;
+  height: 68px;
+  padding: 15px;
+  margin-bottom: 6px;
+  background: var(--fundo-claro);
+  border-radius: 50%;
+  color: var(--azul);
 }
 
-.home-resultados-number {
-  margin: 8px 0 0;
-  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+.home-page .home-resultados-number {
+  color: var(--azul);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1;
 }
 
-.home-resultados-label {
-  max-width: 20ch;
-  margin: 6px 0 0;
-  font-size: clamp(0.875rem, 0.84rem + 0.15vw, 1rem);
+.home-page .home-resultados-label {
+  max-width: 22ch;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
   font-weight: 600;
   line-height: 1.4;
+  color: var(--texto-suave);
 }
 
 @media (max-width: 1023px) {
@@ -97,18 +82,8 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 420px) {
   .home-resultados-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-resultados-item {
-    transition: none;
-  }
-
-  .home-resultados-item:hover {
-    transform: none;
   }
 }

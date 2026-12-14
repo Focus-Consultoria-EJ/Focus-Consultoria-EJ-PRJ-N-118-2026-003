@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap');
-
 .login-page,
 .login-page *,
 .login-page *::before,
@@ -47,6 +45,31 @@
   color: #ffffff;
   font-size: 50px;
   font-weight: 700;
+}
+
+.login-page .admin-login-logout {
+  position: absolute;
+  top: 32px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  background: transparent;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.login-page .admin-login-logout:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.login-page .admin-login-logout-error {
+  margin: 8px 0 16px;
+  color: #fecaca;
 }
 
 .login-page p {
@@ -172,6 +195,17 @@
   font-size: 14px;
 }
 
+.login-page .recuperacao-info,
+.login-page .recuperacao-mensagem {
+  margin: 0;
+  color: #21244d;
+  line-height: 1.5;
+}
+
+.login-page .recuperacao-erro {
+  color: #dc2626;
+}
+
 /* ===== Responsividade (sempre no final do arquivo) ===== */
 
 @media (max-width: 768px) {
@@ -190,6 +224,13 @@
     height: 40px;
     top: 28px;
     left: 16px;
+  }
+
+  .login-page .admin-login-logout {
+    top: 20px;
+    right: 16px;
+    padding: 8px 12px;
+    font-size: 14px;
   }
 
   .login-page .input-group input {

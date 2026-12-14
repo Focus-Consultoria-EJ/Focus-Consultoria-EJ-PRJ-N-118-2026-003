@@ -1,16 +1,21 @@
 
 import './Styles/AdminStyles.css';
 import { useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Eye, EyeOff, LogOut } from 'lucide-react';
 import { supabase } from '../lib/supabase.js';
 
 import {
   alterarEmailAdmin,
   alterarSenhaAdmin,
+  logoutAdmin,
 } from '../services/AdminAuthService.js';
 
 function Admin() {
+  const navigate = useNavigate();
   const [buttonActive, setButtonActive] = useState('admin');
+  const [carregandoLogout, setCarregandoLogout] = useState(false);
+  const [erroLogout, setErroLogout] = useState('');
 
   // Visibilidade das senhas gerais
   const [showAccessPassword1, setShowAccessPassword1] = useState(false);
@@ -50,6 +55,19 @@ function Admin() {
 
   const [mensagemSenhaAdmin, setMensagemSenhaAdmin] = useState('');
   const [erroSenhaAdmin, setErroSenhaAdmin] = useState('');
+
+  async function handleLogout() {
+    setErroLogout('');
+    setCarregandoLogout(true);
+
+    try {
+      await logoutAdmin();
+      navigate('/admin-login', { replace: true });
+    } catch (error) {
+      setErroLogout(error.message || 'Não foi possível sair da conta.');
+      setCarregandoLogout(false);
+    }
+  }
 
   // ALTERAÇÃO DE E-MAIL
   async function handleAlterarEmail(event) {
@@ -240,7 +258,18 @@ function Admin() {
         />
       </div>
 
+      <button
+        type="button"
+        className="admin-logout"
+        onClick={handleLogout}
+        disabled={carregandoLogout}
+      >
+        <LogOut size={18} aria-hidden="true" />
+        {carregandoLogout ? 'Saindo...' : 'Sair'}
+      </button>
+
       <h1>Página Admin</h1>
+      {erroLogout && <p className="admin-logout-error" role="alert">{erroLogout}</p>}
 
       <div className="form-box">
         <div className="select-buttons">

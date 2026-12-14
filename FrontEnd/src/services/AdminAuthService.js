@@ -52,6 +52,19 @@ export async function logoutAdmin() {
   }
 }
 
+export async function solicitarRecuperacaoSenhaAdmin(email) {
+  const redirectTo = `${window.location.origin}/redefinir-senha`;
+  const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+    redirectTo,
+  });
+
+  if (error) {
+    throw new Error('Não foi possível enviar o e-mail de recuperação.');
+  }
+
+  return 'Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.';
+}
+
 
 export async function alterarEmailAdmin(emailAtual, novoEmail) {
   const { data: { user }, error: userError } =
@@ -137,4 +150,3 @@ export async function alterarSenhaAdmin(senhaAtual, novaSenha) {
 
   return 'Senha administrativa alterada com sucesso!';
 }
-

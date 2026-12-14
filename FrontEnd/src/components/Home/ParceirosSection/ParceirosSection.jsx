@@ -1,18 +1,29 @@
-import ExpandAzul from '../../../assets/logos/ExpandAzul.png';
-import ExpandBranco from '../../../assets/logos/ExpandBranco.png';
-import LogoNova from '../../../assets/logos/LogoNova.png';
-
+import Abraco from '../../../assets/logos/Abraco_logo.webp';
+import Aisec from '../../../assets/logos/AIESEC_logo.webp';
+import Anapri from '../../../assets/logos/anapri_logo.webp';
+import Aveiro from '../../../assets/logos/aveiro_logo.webp';
+import BJ from '../../../assets/logos/brasil_junior.webp';
+import Empower from '../../../assets/logos/empower_logo.webp';
+import Faperj from '../../../assets/logos/logo_faperj.webp';
+import RioJunior from '../../../assets/logos/rioJunior_logo.webp';
+import Start from '../../../assets/logos/start_logo.webp';
 import './ParceirosSection.css';
 
-const TITULO = 'Nossos Parceiros';
+const TITULO_INICIO = 'Nossos';
+const TITULO_REALCE = 'parceiros';
 
 const PARCEIROS = [
-  { id: 1, nome: 'Parceiro 1', logo: ExpandAzul },
-  { id: 2, nome: 'Parceiro 2', logo: ExpandBranco },
-  { id: 3, nome: 'Parceiro 3', logo: LogoNova },
-  { id: 4, nome: 'Parceiro 4', logo: ExpandAzul },
-  { id: 5, nome: 'Parceiro 5', logo: ExpandBranco },
-  { id: 6, nome: 'Parceiro 6', logo: LogoNova },
+
+  { id: 1, nome: 'Abraço', logo: Abraco },
+  { id: 2, nome: 'AIESEC', logo: Aisec },
+  { id: 3, nome: 'Anapri', logo: Anapri },
+  { id: 4, nome: 'Aveiro', logo: Aveiro },
+  { id: 5, nome: 'Brasil Júnior', logo: BJ },
+  { id: 6, nome: 'Empower', logo: Empower },
+  { id: 7, nome: 'FAPERJ', logo: Faperj },
+  { id: 8, nome: 'Rio Júnior', logo: RioJunior },
+  { id: 9, nome: 'Start', logo: Start },
+
 ];
 
 export default function ParceirosSection() {
@@ -21,7 +32,7 @@ export default function ParceirosSection() {
   return (
     <section className="home-parceiros" aria-labelledby="home-parceiros-title">
       <h2 id="home-parceiros-title" className="home-parceiros-title">
-        {TITULO}
+        {TITULO_INICIO} <span className="home-realce">{TITULO_REALCE}</span>
       </h2>
 
       <div className="home-parceiros-band">
