@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ServicesSection.css';
 import imagem1 from '../../../assets/imagens/img1.webp';
@@ -18,6 +18,11 @@ import imagem8 from '../../../assets/imagens/img13.webp';
 const TITULO_INICIO = 'Nossos';
 const TITULO_REALCE = 'serviços';
 const ROTA_CONTATO = '/contato';
+
+/* Quantos cards aparecem de acordo com a largura da tela
+   (o CSS só lê o resultado pela variável --cols). */
+const BREAKPOINT_3_CARDS = '(min-width: 1100px)';
+const BREAKPOINT_2_CARDS = '(min-width: 700px)';
 
 const SERVICOS = [
   {
@@ -59,8 +64,7 @@ const SERVICOS = [
   {
     id: 6,
     titulo: 'Análise de Mercado Alvo Nacional',
-    descricao:
-      'Identificação dos estados mais estratégicos para crescimento da empresa no Brasil.',
+    descricao: 'Identificação dos estados mais estratégicos para crescimento da empresa no Brasil.',
     categorias: ['nacional', 'cnpj'],
     imagem: imagem6,
   },
@@ -88,14 +92,16 @@ const SERVICOS = [
   {
     id: 10,
     titulo: 'Prospecção Nacional',
-    descricao: 'Identificação e contato com potenciais compradores e parceiros no Brasil para gerar novas oportunidades de negócio e fortalecer sua atuação no mercado nacional.',
+    descricao:
+      'Identificação e contato com potenciais compradores e parceiros no Brasil para gerar novas oportunidades de negócio e fortalecer sua atuação no mercado nacional.',
     categorias: ['nacional', 'cnpj'],
     imagem: imagem10,
   },
   {
     id: 11,
     titulo: 'Prospecção Internacional',
-    descricao: 'Identificação e contato com potenciais compradores e parceiros no exterior para gerar oportunidades de negócio e expandir a atuação internacional.',
+    descricao:
+      'Identificação e contato com potenciais compradores e parceiros no exterior para gerar oportunidades de negócio e expandir a atuação internacional.',
     categorias: ['internacional', 'cnpj'],
     imagem: imagem11,
   },
@@ -113,7 +119,6 @@ const SERVICOS = [
     categorias: ['nacional', 'cnpj'],
     imagem: imagem13,
   },
-
 ];
 
 const FILTROS = [
@@ -129,6 +134,29 @@ const ROTULO_CATEGORIA = {
   cpf: 'CPF',
   cnpj: 'CNPJ',
 };
+
+function calcularColunas() {
+  if (typeof window === 'undefined' || !window.matchMedia) return 3;
+  if (window.matchMedia(BREAKPOINT_3_CARDS).matches) return 3;
+  if (window.matchMedia(BREAKPOINT_2_CARDS).matches) return 2;
+  return 1;
+}
+
+/* 3 cards no desktop, 2 no tablet, 1 no celular */
+function useColunas() {
+  const [colunas, setColunas] = useState(calcularColunas);
+
+  useEffect(() => {
+    const consultas = [window.matchMedia(BREAKPOINT_3_CARDS), window.matchMedia(BREAKPOINT_2_CARDS)];
+    const atualizar = () => setColunas(calcularColunas());
+
+    atualizar();
+    consultas.forEach((c) => c.addEventListener('change', atualizar));
+    return () => consultas.forEach((c) => c.removeEventListener('change', atualizar));
+  }, []);
+
+  return colunas;
+}
 
 function IconeSeta({ direcao }) {
   return (
@@ -148,10 +176,14 @@ export default function ServicesSection() {
   // null = sem filtro, mostra todos
   const [filtro, setFiltro] = useState(null);
   const [indice, setIndice] = useState(0);
+  const colunas = useColunas();
 
   const itens = filtro ? SERVICOS.filter((s) => s.categorias.includes(filtro)) : SERVICOS;
   const total = itens.length;
-  const atual = total > 0 ? itens[indice % total] : null;
+  const quantidade = Math.min(colunas, total);
+  const inicio = total > 0 ? indice % total : 0;
+  const exibidos = Array.from({ length: quantidade }, (_, k) => itens[(inicio + k) % total]);
+  const precisaNavegar = total > colunas;
 
   function mudarFiltro(valor) {
     // Clicar no filtro ativo de novo remove o filtro.
@@ -160,14 +192,17 @@ export default function ServicesSection() {
   }
 
   function anterior() {
-    if (total === 0) return;
+    if (!precisaNavegar) return;
     setIndice((i) => (i - 1 + total) % total);
   }
 
   function proximo() {
-    if (total === 0) return;
+    if (!precisaNavegar) return;
     setIndice((i) => (i + 1) % total);
   }
+
+  const primeiroVisivel = inicio + 1;
+  const ultimoVisivel = ((inicio + quantidade - 1) % Math.max(total, 1)) + 1;
 
   return (
     <section className="home-servicos" aria-labelledby="home-servicos-title">
@@ -182,42 +217,44 @@ export default function ServicesSection() {
           <button
             type="button"
             className="home-servicos-arrow home-servicos-arrow-prev"
-            aria-label="Serviço anterior"
+            aria-label="Serviços anteriores"
             onClick={anterior}
-            disabled={total < 2}
+            disabled={!precisaNavegar}
           >
             <IconeSeta direcao="esquerda" />
           </button>
 
-          <div className="home-servicos-stage">
-            {atual ? (
-              <article className="home-servicos-card" key={`${filtro ?? 'todos'}-${atual.id}`}>
-                <img className="home-servicos-card-image" src={atual.imagem} alt="" decoding="async" />
+          <div className="home-servicos-stage" style={{ '--cols': colunas }}>
+            {exibidos.length > 0 ? (
+              exibidos.map((servico) => (
+                <article className="home-servicos-card" key={`${filtro ?? 'todos'}-${servico.id}`}>
+                  <img className="home-servicos-card-image" src={servico.imagem} alt="" decoding="async" />
 
-                <div className="home-servicos-card-body">
-                  <div className="home-servicos-card-top">
-                    <h3 className="home-servicos-card-title">{atual.titulo}</h3>
-                    <ul className="home-servicos-card-tags" aria-label="Categorias">
-                      {atual.categorias.map((categoria) => (
-                        <li key={categoria} className="home-servicos-card-tag" data-categoria={categoria}>
-                          {ROTULO_CATEGORIA[categoria]}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <div className="home-servicos-card-body">
+                    <div className="home-servicos-card-top">
+                      <h3 className="home-servicos-card-title">{servico.titulo}</h3>
+                      <ul className="home-servicos-card-tags" aria-label="Categorias">
+                        {servico.categorias.map((categoria) => (
+                          <li key={categoria} className="home-servicos-card-tag" data-categoria={categoria}>
+                            {ROTULO_CATEGORIA[categoria]}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                  <div className="home-servicos-card-bottom">
-                    <p className="home-servicos-card-text">{atual.descricao}</p>
-                    <Link
-                      className="home-servicos-card-link"
-                      to={ROTA_CONTATO}
-                      aria-label={`Fale conosco sobre ${atual.titulo}`}
-                    >
-                      Fale conosco
-                    </Link>
+                    <div className="home-servicos-card-bottom">
+                      <p className="home-servicos-card-text">{servico.descricao}</p>
+                      <Link
+                        className="home-servicos-card-link"
+                        to={ROTA_CONTATO}
+                        aria-label={`Fale conosco sobre ${servico.titulo}`}
+                      >
+                        Fale conosco
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </article>
+                </article>
+              ))
             ) : (
               <p className="home-servicos-empty">Nenhum serviço encontrado para este filtro.</p>
             )}
@@ -226,27 +263,27 @@ export default function ServicesSection() {
           <button
             type="button"
             className="home-servicos-arrow home-servicos-arrow-next"
-            aria-label="Próximo serviço"
+            aria-label="Próximos serviços"
             onClick={proximo}
-            disabled={total < 2}
+            disabled={!precisaNavegar}
           >
             <IconeSeta direcao="direita" />
           </button>
 
           <p className="home-servicos-sr-only" aria-live="polite">
-            {total > 0 ? `Serviço ${(indice % total) + 1} de ${total}` : ''}
+            {total > 0 ? `Mostrando serviços ${primeiroVisivel} a ${ultimoVisivel} de ${total}` : ''}
           </p>
 
-          <div className="home-servicos-dots" aria-hidden="true">
-            {itens.map((item, i) => (
-              <span
-                key={item.id}
-                className={
-                  i === indice % total ? 'home-servicos-dot home-servicos-dot-active' : 'home-servicos-dot'
-                }
-              />
-            ))}
-          </div>
+          {precisaNavegar && (
+            <div className="home-servicos-dots" aria-hidden="true">
+              {itens.map((item, i) => (
+                <span
+                  key={item.id}
+                  className={i === inicio ? 'home-servicos-dot home-servicos-dot-active' : 'home-servicos-dot'}
+                />
+              ))}
+            </div>
+          )}
 
           <div className="home-servicos-filters" role="group" aria-label="Filtrar serviços por categoria">
             {FILTROS.map((opcao) => (

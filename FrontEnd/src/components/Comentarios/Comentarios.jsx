@@ -35,11 +35,8 @@ function formatarData(data) {
 }
 
 function Avatar({ foto, nome }) {
-  const [falhou, setFalhou] = useState(false);
-
-  useEffect(() => {
-    setFalhou(false);
-  }, [foto]);
+  const [fotoFalhou, setFotoFalhou] = useState(null);
+  const falhou = fotoFalhou === foto;
 
   return foto && !falhou ? (
     <img
@@ -47,7 +44,7 @@ function Avatar({ foto, nome }) {
       src={foto}
       alt={`Foto de ${nome}`}
       referrerPolicy="no-referrer"
-      onError={() => setFalhou(true)}
+      onError={() => setFotoFalhou(foto)}
     />
   ) : (
     <div className="comentario-avatar">
@@ -130,18 +127,20 @@ function Comentarios({ idPost }) {
   useEffect(() => {
     let ativo = true;
 
-    setComentarios([]);
-    setConteudo('');
-    setEditandoId(null);
-    setConteudoEdicao('');
-    setComentarioParaExcluir(null);
-
     if (!idUsuario || !idPost) {
-      setCarregando(false);
+      queueMicrotask(() => {
+        if (ativo) setCarregando(false);
+      });
       return;
     }
 
     async function carregarComentarios() {
+      setComentarios([]);
+      setConteudo('');
+      setEditandoId(null);
+      setConteudoEdicao('');
+      setComentarioParaExcluir(null);
+
       try {
         setCarregando(true);
         setErro('');
