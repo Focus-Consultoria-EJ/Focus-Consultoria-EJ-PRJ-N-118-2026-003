@@ -72,7 +72,7 @@ function AdminIcon() {
 const linkClass = ({isActive}) =>
     isActive ? 'app-sidebar-item app-sidebar-item-active' : 'app-sidebar-item';
 
-export default function Sidebar({ userEmail, onLogout}) {
+export default function Sidebar() {
     return (
         <aside className="app-sidebar">
             <div className="app-sidebar-logo">

@@ -22,7 +22,9 @@ async function executarAcaoBlog(acao, dados = {}) {
       try {
         const json = await resposta.json();
         mensagem = json?.error || json?.message;
-      } catch {}
+      } catch {
+        // Mantém a mensagem padrão do erro da operação.
+      }
     }
 
     throw new Error(
