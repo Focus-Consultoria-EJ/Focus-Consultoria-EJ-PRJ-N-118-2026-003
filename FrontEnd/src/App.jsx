@@ -27,6 +27,7 @@ const ModeracaoComentarios = lazy(() => import('./pages/ModeracaoComentarios.jsx
 const RecuperarSenha = lazy(() => import('./pages/RecuperarSenha.jsx'));
 const RedefinirSenha = lazy(() => import('./pages/RedefinirSenha.jsx'));
 const AdminProtectedRoute = lazy(() => import('./components/Admin/AdminProtectedRoute.jsx'));
+const PoliticaPrivacidade = lazy(() => import('./pages/PoliticaPrivacidade.jsx'));
 
 function PublicLayout() {
   return (
@@ -58,6 +59,7 @@ const router = createBrowserRouter([
       { path: 'blog', element: <Blog /> },
       { path: 'blog/:slug', element: <Artigo /> },
       { path: 'contato', element: <Contato /> },
+      {path: 'politica-de-privacidade', element: <PoliticaPrivacidade /> },
       { path: '*', element: <NotFound /> },
     ],
   },

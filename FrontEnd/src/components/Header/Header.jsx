@@ -1,7 +1,9 @@
 import './Header.css';
+
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import logoExpand from '../../assets/ExpandBranco.webp';
+import logoUfrj from '../../assets/UfrjBranco.webp';
 
 export function Header({ transparente = false }) {
   const [menuAberto, setMenuAberto] = useState(false);
@@ -22,9 +24,21 @@ export function Header({ transparente = false }) {
     <>
       <header className={`header ${solido ? 'header-solido' : 'header-transparente'}`}>
         <div className="header-container">
-          <Link className="header-logo" to="/" aria-label="Expand Jr. - início" onClick={fecharMenu}>
-            <img src={logoExpand} alt="Expand Jr." />
-          </Link>
+          <div className="header-marcas">
+            <Link className="header-logo" to="/" aria-label="Expand Jr. - início" onClick={fecharMenu}>
+              <img src={logoExpand} alt="Expand Jr." />
+            </Link>
+
+            <span className="header-marcas-divisor" aria-hidden="true" />
+
+            <img
+              className="header-ufrj"
+              src={logoUfrj}
+              alt="UFRJ - Universidade Federal do Rio de Janeiro"
+              width="77"
+              height="38"
+            />
+          </div>
 
           <button
             className="header-menu-toggle"

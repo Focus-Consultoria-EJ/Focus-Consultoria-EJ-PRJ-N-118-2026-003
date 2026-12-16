@@ -16,11 +16,9 @@ margin-top: -20px;
   width: 100vw; 
   height: 100vh;
   text-align: left;
-  background-image: url('../../assets/marcaDagua.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.241) 0%, rgba(84, 113, 178, 0.893) 100%),
+    url('../../assets/marcaDagua.webp') center / cover fixed no-repeat;
   color: #22274f;
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
