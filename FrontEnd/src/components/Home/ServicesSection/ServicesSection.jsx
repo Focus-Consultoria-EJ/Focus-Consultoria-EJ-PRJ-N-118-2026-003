@@ -176,6 +176,7 @@ export default function ServicesSection() {
   // null = sem filtro, mostra todos
   const [filtro, setFiltro] = useState(null);
   const [indice, setIndice] = useState(0);
+  const [direcao, setDirecao] = useState('next');
   const colunas = useColunas();
 
   const itens = filtro ? SERVICOS.filter((s) => s.categorias.includes(filtro)) : SERVICOS;
@@ -193,11 +194,13 @@ export default function ServicesSection() {
 
   function anterior() {
     if (!precisaNavegar) return;
+    setDirecao('prev');
     setIndice((i) => (i - 1 + total) % total);
   }
 
   function proximo() {
     if (!precisaNavegar) return;
+    setDirecao('next');
     setIndice((i) => (i + 1) % total);
   }
 
@@ -224,7 +227,11 @@ export default function ServicesSection() {
             <IconeSeta direcao="esquerda" />
           </button>
 
-          <div className="home-servicos-stage" style={{ '--cols': colunas }}>
+          <div
+            key={`${filtro ?? 'todos'}-${indice}-${colunas}`}
+            className={`home-servicos-stage home-servicos-stage-${direcao}`}
+            style={{ '--cols': colunas }}
+          >
             {exibidos.length > 0 ? (
               exibidos.map((servico) => (
                 <article className="home-servicos-card" key={`${filtro ?? 'todos'}-${servico.id}`}>
