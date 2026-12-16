@@ -9,19 +9,19 @@ const REDES = [
   {
     id: 'instagram',
     rotulo: 'Instagram da Expand Jr.',
-    href: 'https://www.instagram.com/',
+    href: 'https://www.instagram.com/expandjr?srtk=MWhzc3ozazEzNXVyZA==',
     externo: true,
   },
   {
     id: 'linkedin',
     rotulo: 'LinkedIn da Expand Jr.',
-    href: 'https://www.linkedin.com/',
-    externo: true,
+    href: 'https://www.linkedin.com/company/expandjr',
+    externo: true, 
   },
   {
     id: 'email',
     rotulo: 'Enviar e-mail para a Expand Jr.',
-    href: 'mailto:contato@exemplo.com',
+    href: 'mailto:comercial.expandjr.ufrj@gmail.com',
     externo: false,
   },
 ];
@@ -82,12 +82,12 @@ export default function HeroSection() {
       <div className="home-hero-overlay" aria-hidden="true" />
 
       <div className="home-hero-content">
-        <span className="home-hero-eyebrow">Expand Jr. · UFRJ</span>
+        <span className="home-hero-eyebrow">Expand Jr · UFRJ</span>
         <h1 id="home-hero-title" className="home-hero-title">
-          Comércio Exterior e Consultoria Internacional
+          Estratégia Global e Consultoria em Relações Internacionais
         </h1>
         <p className="home-hero-text">
-          Expanda seus horizontes através das nossas soluções internacionais de alto impacto.
+          Do atendimento individual à gestão corporativa, levamos inteligência estratégica para demandas locais e globais.
         </p>
         <div className="home-hero-actions">
           <Link className="home-hero-btn home-hero-btn--primario" to={ROTAS.contato}>Entre em contato</Link>

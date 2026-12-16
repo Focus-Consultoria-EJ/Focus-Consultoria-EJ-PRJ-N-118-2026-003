@@ -4,9 +4,9 @@ import fotoMariana from '../../../assets/cases/mariana.webp';
 import fotoAndre from '../../../assets/cases/andre.webp';
 import fotoEduardo from '../../../assets/cases/eduardo.webp';
 
-const TITULO_INICIO = 'Nossos';
-const TITULO_REALCE = 'resultados';
-const TITULO_FIM = 'e depoimentos';
+const TITULO_INICIO = 'Sobre';
+const TITULO_REALCE = 'Nós';
+
 
 /* ---------- ÍCONES DOS RESULTADOS ---------- */
 
@@ -170,7 +170,7 @@ export default function CasesSection() {
     <section className="home-cases" aria-labelledby="home-cases-title">
       <div className="home-cases-container">
         <h2 id="home-cases-title" className="home-cases-title">
-          {TITULO_INICIO} <span className="home-realce">{TITULO_REALCE}</span> {TITULO_FIM}
+          {TITULO_INICIO} <span className="home-realce">{TITULO_REALCE}</span>
         </h2>
 
         <div className="home-cases-panel">
@@ -190,7 +190,7 @@ export default function CasesSection() {
 
           {/* ===== DEPOIMENTOS ===== */}
           <div className="home-cases-testimonials">
-            <h3 className="home-cases-label">O que dizem sobre nós</h3>
+            <h3 className="home-cases-label">Depoimentos</h3>
 
             {/* todos os depoimentos ficam empilhados na mesma área: o painel
                 mantém a altura do maior e não "pula" ao trocar */}
