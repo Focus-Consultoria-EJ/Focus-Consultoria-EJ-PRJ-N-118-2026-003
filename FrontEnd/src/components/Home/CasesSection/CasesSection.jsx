@@ -176,7 +176,7 @@ export default function CasesSection() {
         <div className="home-cases-panel">
           {/* ===== RESULTADOS ===== */}
           <div className="home-cases-results">
-            <h3 className="home-cases-label">Em números</h3>
+            <h3 className="home-cases-label">RESULTADOS</h3>
             <ul className="home-cases-stats">
               {RESULTADOS.map(({ id, numero, rotulo, Icone: IconeItem }) => (
                 <li key={id} className="home-cases-stat">
