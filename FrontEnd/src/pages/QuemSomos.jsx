@@ -51,6 +51,60 @@ export const QuemSomos = () => {
         </div>
       </header>
 
+      {/* ===== MVV ===== */}
+      <section className="site-section mvv-section" aria-labelledby="mvv-titulo">
+        <div className="site-wrap">
+          <div className="mvv-painel">
+            <h2 className="mvv-titulo" id="mvv-titulo">Nosso MVV</h2>
+
+            <div className="mvv-layout">
+              <div className="mvv-esquerda">
+                
+                <div className="card-mvv">
+                  <h3>Missão</h3>
+                  <p>Transformar oportunidades globais em soluções de impacto e excelência, capacitando futuros profissionais de Relações Internacionais e promovendo conexões que impulsionam mudanças positivas para clientes, membros e a sociedade, enquanto expandem horizontes e inspiram inovação.</p>
+                </div>
+
+                <div className="card-mvv">
+                  <h3>Visão</h3>
+                  <p>Ser a Empresa Júnior de Relações Internacionais referência no Brasil, com uma atuação consolidada por meio de processos eficientes e reconhecida por conectar pessoas e empresas ao mercado global com excelência, impacto social e formação de líderes empreendedores.</p>
+                </div>
+              </div>
+
+              <div className="mvv-direita">
+                <span className="valores-rotulo">Nossos valores</span>
+                <div className="cards-grid-valores">
+                  <div className="card-item-valores">
+                    <h3>Compromisso</h3>
+                    <p>Responsabilidade com clientes, prazos e a entrega de resultados.</p>
+                  </div>
+                  <div className="card-item-valores">
+                    <h3>Propósito</h3>
+                    <p>Cada projeto existe para gerar impacto real para clientes e sociedade.</p>
+                  </div>
+                  <div className="card-item-valores">
+                    <h3>Expansão</h3>
+                    <p>Ampliar os horizontes de clientes, membros e da própria empresa.</p>
+                  </div>
+                  <div className="card-item-valores">
+                    <h3>Excelência</h3>
+                    <p>Rigor técnico e qualidade em cada análise e entrega.</p>
+                  </div>
+                  <div className="card-item-valores">
+                    <h3>Conexão</h3>
+                    <p>Aproximar pessoas e empresas do mercado global.</p>
+                  </div>
+                  <div className="card-item-valores">
+                    <h3>Desenvolvimento</h3>
+                    <p>Formar membros e líderes empreendedores com aprendizado contínuo.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ===== POR QUE ESCOLHER ===== */}
       <section className="site-section porque-section" aria-labelledby="porque-titulo">
         <div className="site-wrap">
