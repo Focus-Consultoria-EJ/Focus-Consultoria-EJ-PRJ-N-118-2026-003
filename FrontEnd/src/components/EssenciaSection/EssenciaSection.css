@@ -1,0 +1,196 @@
+/* ==========================================================
+   NOSSA ESSÊNCIA — Missão, Visão e Valores
+   Layout: selo + título centralizado + 3 cards com ícone circular.
+   ========================================================== */
+
+.essencia-section {
+  /* COR DE DESTAQUE: azul da Expand.
+     Para a versão vermelha da referência, troque as duas linhas abaixo por:
+       --essencia-cor: #c4122f;
+       --essencia-cor-escura: #8f0d22;  */
+  --essencia-cor: var(--azul, #0a84d6);
+  --essencia-cor-escura: #0b5fa8;
+  --essencia-cor-suave: color-mix(in srgb, var(--essencia-cor) 12%, white);
+}
+
+.essencia-painel {
+  padding: clamp(28px, 4.5vw, 64px) clamp(18px, 4vw, 56px) clamp(32px, 5vw, 64px);
+  background: var(--fundo-claro, #eef4fb);
+  border-radius: var(--raio-grande, 28px);
+  box-shadow: var(--sombra-hover, 0 14px 32px rgba(15, 22, 56, 0.16));
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.essencia-cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(26px, 4vw, 48px);
+  text-align: center;
+}
+
+.essencia-selo {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--essencia-cor-suave);
+  color: var(--essencia-cor-escura);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.essencia-cabecalho h2 {
+  margin: 0;
+  color: var(--navy-escuro, #0f1638);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* ---------- Cards ---------- */
+
+.essencia-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.essencia-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(26px, 2.8vw, 40px) clamp(20px, 2.4vw, 34px) clamp(28px, 3vw, 40px);
+  text-align: center;
+  background: var(--branco, #fff);
+  border: 1px solid var(--borda, #dbe5f1);
+  border-radius: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* card em destaque (Visão), como na referência: borda colorida + sombra sempre ligadas.
+   Os outros cards ganham o mesmo efeito no hover / foco. */
+.essencia-card--destaque {
+  border: 2px solid var(--essencia-cor);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--essencia-cor) 22%, transparent);
+}
+
+.essencia-card:hover,
+.essencia-card:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--essencia-cor);
+  box-shadow: 0 18px 36px rgba(15, 22, 56, 0.14);
+}
+
+.essencia-icone {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--essencia-cor), var(--essencia-cor-escura));
+  color: #fff;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--essencia-cor) 35%, transparent);
+}
+
+.essencia-icone svg {
+  width: 30px;
+  height: 30px;
+}
+
+.essencia-card h3 {
+  margin: 0 0 12px;
+  color: var(--navy-escuro, #0f1638);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+  font-weight: 800;
+}
+
+.essencia-card p {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--texto-suave, #5b6585);
+}
+
+/* ---------- Lista de valores ---------- */
+
+.essencia-valores {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.essencia-valores li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.essencia-check {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  color: var(--essencia-cor);
+}
+
+.essencia-valores strong {
+  display: block;
+  color: var(--navy-escuro, #0f1638);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.essencia-valores small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--texto-suave, #5b6585);
+}
+
+/* ==========================================================
+   RESPONSIVIDADE
+   ========================================================== */
+
+/* Tablet e celular: um card por linha, com largura confortável de leitura */
+@media (max-width: 960px) {
+  .essencia-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .essencia-painel {
+    border-radius: var(--raio, 20px);
+  }
+
+  .essencia-card:hover,
+  .essencia-card:focus-within {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .essencia-card {
+    transition: none;
+  }
+
+  .essencia-card:hover,
+  .essencia-card:focus-within {
+    transform: none;
+  }
+}
