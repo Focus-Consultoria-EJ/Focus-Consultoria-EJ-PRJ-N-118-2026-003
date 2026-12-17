@@ -18,8 +18,6 @@ import {
   obterUrlCapa,
 } from '../services/PostsService.js';
 
-import { logoutBlog } from '../services/BlogAuthService.js';
-
 import './Styles/CriarPostStyles.css';
 
 import {
@@ -32,8 +30,6 @@ import {
   Quote,
   Link as LinkIcon,
 } from 'lucide-react';
-
-const USER_EMAIL = 'usuario@exemplo.com';
 
 // Ícones SVG
 function Icon({ children }) {
@@ -265,19 +261,16 @@ function CoverImageCard({
   disabled,
 }) {
   const fileInputRef = useRef(null);
+  const previewRef = useRef(null);
   const [preview, setPreview] = useState(null);
 
   useEffect(() => {
-    if (!arquivo) {
-      setPreview(null);
-      return;
-    }
-
-    const url = URL.createObjectURL(arquivo);
-    setPreview(url);
-
-    return () => URL.revokeObjectURL(url);
-  }, [arquivo]);
+    return () => {
+      if (previewRef.current) {
+        URL.revokeObjectURL(previewRef.current);
+      }
+    };
+  }, []);
 
   const imagemUrl = preview || obterUrlCapa(capa);
 
@@ -302,8 +295,24 @@ function CoverImageCard({
       return;
     }
 
+    if (previewRef.current) {
+      URL.revokeObjectURL(previewRef.current);
+    }
+
+    const url = URL.createObjectURL(file);
+    previewRef.current = url;
+    setPreview(url);
     onArquivoChange(file);
     event.target.value = '';
+  };
+
+  const removerImagem = () => {
+    if (previewRef.current) {
+      URL.revokeObjectURL(previewRef.current);
+      previewRef.current = null;
+    }
+    setPreview(null);
+    onRemover();
   };
 
   return (
@@ -353,7 +362,7 @@ function CoverImageCard({
           <button
             type="button"
             className="criar-post-link-btn"
-            onClick={onRemover}
+            onClick={removerImagem}
             disabled={disabled}
             style={{ marginLeft: 8 }}
           >

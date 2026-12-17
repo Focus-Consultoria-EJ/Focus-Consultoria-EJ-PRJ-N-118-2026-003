@@ -28,7 +28,7 @@ export async function enviarContato({
       const resposta = await error.context.json();
       mensagemErro = resposta.erro || mensagemErro;
     } catch {
-    
+      // Mantém a mensagem padrão quando não há resposta JSON.
     }
 
     throw new Error(mensagemErro);

@@ -67,11 +67,8 @@ function sessaoInvalida(mensagem) {
 }
 
 function Avatar({ foto, nome }) {
-  const [falhou, setFalhou] = useState(false);
-
-  useEffect(() => {
-    setFalhou(false);
-  }, [foto]);
+  const [fotoFalhou, setFotoFalhou] = useState(null);
+  const falhou = fotoFalhou === foto;
 
   return foto && !falhou ? (
     <img
@@ -79,7 +76,7 @@ function Avatar({ foto, nome }) {
       src={foto}
       alt={`Foto de ${nome}`}
       referrerPolicy="no-referrer"
-      onError={() => setFalhou(true)}
+      onError={() => setFotoFalhou(foto)}
     />
   ) : (
     <div className="moderacao-avatar">

@@ -1,6 +1,7 @@
 /* ==========================================================
-   CASES — depoimento em painel claro (foto grande + texto
-   justificado), setas de vidro nas laterais
+   RESULTADOS + DEPOIMENTOS — um único painel
+   Em cima: big numbers em destaque (6 em linha no desktop)
+   Embaixo: depoimentos
    ========================================================== */
 
 .home-cases {
@@ -8,142 +9,17 @@
   padding-top: var(--home-espaco);
 }
 
-.home-page .home-cases-title {
-  width: var(--home-largura);
-  margin: 0 auto clamp(18px, 3vw, 28px);
-  color: #ffffff;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.home-cases-band {
+.home-cases-container {
   width: var(--home-largura);
   margin-inline: auto;
 }
 
-.home-cases-carousel {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: 'prev stage next';
-  align-items: center;
-  gap: clamp(12px, 2.4vw, 28px);
-  width: 100%;
-}
-
-.home-cases-stage {
-  grid-area: stage;
-  min-width: 0;
-}
-
-.home-cases-slide {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 52px);
-  margin: 0;
-  padding: clamp(26px, 4vw, 48px);
-  background: var(--fundo-claro);
-  border: 1px solid var(--borda);
-  border-top: 4px solid var(--azul);
-  border-radius: var(--raio-grande);
-  box-shadow: 0 24px 60px rgba(7, 11, 32, 0.32);
-  animation: home-cases-fade 0.35s ease;
-}
-
-.home-cases-person {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  max-width: 280px;
-}
-
-.home-cases-photo {
-  display: block;
-  width: clamp(120px, 13vw, 150px);
-  height: clamp(120px, 13vw, 150px);
-  border: 4px solid #ffffff;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--azul);
-  box-shadow: 0 12px 30px rgba(15, 22, 56, 0.28);
-}
-
-.home-page .home-cases-name {
-  color: var(--navy-escuro);
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
-  font-weight: 800;
-  text-align: center;
-}
-
-.home-cases-quote {
-  margin: 0;
-}
-
-.home-page .home-cases-text {
-  margin: 0;
-  font-size: clamp(1rem, 1.25vw, 1.1rem);
-  font-weight: 400;
-  line-height: 1.75;
-  color: var(--texto-suave);
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  overflow-wrap: break-word;
-}
-
-.home-page .home-cases-strong {
-  font-weight: 700;
-  color: var(--navy-escuro);
-}
-
-/* ---------- setas (vidro) ---------- */
-
-.home-page .home-cases-arrow {
-  display: inline-grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+.home-page .home-cases-title {
+  margin-bottom: clamp(18px, 3vw, 28px);
   color: #ffffff;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
-}
-
-.home-page .home-cases-arrow:hover:not(:disabled) {
-  background: var(--azul);
-  border-color: var(--azul);
-}
-
-.home-page .home-cases-arrow:active:not(:disabled) {
-  transform: scale(0.94);
-}
-
-.home-page .home-cases-arrow:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-.home-page .home-cases-arrow:focus-visible {
-  outline: 3px solid var(--azul-claro);
-  outline-offset: 3px;
-}
-
-.home-cases-arrow-prev {
-  grid-area: prev;
-}
-
-.home-cases-arrow-next {
-  grid-area: next;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .home-cases-sr-only {
@@ -153,43 +29,291 @@
   margin: -1px;
   padding: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
 }
 
-@keyframes home-cases-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+/* ---------- PAINEL (mesmo estilo dos demais painéis do site) ---------- */
+
+.home-cases-panel {
+  --cases-espaco: clamp(24px, 3.6vw, 44px);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--cases-espaco);
+  padding: clamp(20px, 3vw, 40px);
+  color: #ffffff;
+  background: linear-gradient(
+    115deg,
+    rgba(9, 13, 38, 0.94) 0%,
+    rgba(15, 22, 56, 0.88) 60%,
+    rgba(22, 48, 108, 0.78) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--raio-grande);
+  box-shadow: 0 24px 60px rgba(7, 11, 32, 0.32);
+}
+
+.home-page .home-cases-label {
+  margin: 0 0 clamp(14px, 2vw, 20px);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- BIG NUMBERS (topo) ---------- */
+
+.home-cases-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 16px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-cases-stat {
+  /* permite dimensionar o número pela largura do próprio cartão (cqi) */
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(16px, 2vw, 22px) 10px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(10, 132, 214, 0.16) 0%, rgba(10, 132, 214, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--raio);
+}
+
+.home-cases-stat-icon {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  margin-bottom: 4px;
+  color: var(--azul-claro);
+  background: rgba(10, 132, 214, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+}
+
+.home-page .home-cases-stat-number {
+  margin: 0;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.9rem, 3vw, 2.9rem); /* alternativa p/ navegadores sem cqi */
+  font-size: clamp(1.8rem, 30cqi, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffffff 30%, #9fd3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.home-cases-stat-plus {
+  margin-right: 0.06em;
+  font-size: 0.7em;
+  font-weight: 800;
+  vertical-align: 0.14em;
+}
+
+.home-page .home-cases-stat-label {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+/* ---------- DEPOIMENTOS (embaixo) ---------- */
+
+.home-cases-testimonials {
+  padding-top: var(--cases-espaco);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* slides empilhados na mesma célula → altura = a do maior depoimento */
+.home-cases-stage {
+  display: grid;
+  align-items: center;
+}
+
+.home-cases-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3.5vw, 44px);
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.home-cases-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+}
+
+.home-cases-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.home-cases-photo {
+  width: 96px;
+  height: 96px;
+  border: 3px solid var(--azul-claro);
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #1a3d73;
+}
+
+.home-cases-name {
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.home-cases-quote {
+  margin: 0;
+  padding-left: clamp(16px, 2vw, 24px);
+  border-left: 3px solid var(--azul);
+}
+
+.home-page .home-cases-text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.75;
+}
+
+.home-cases-strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* ---------- CONTROLES ---------- */
+
+.home-cases-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: clamp(18px, 2.4vw, 26px);
+}
+
+.home-page .home-cases-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.home-page .home-cases-arrow:hover:not(:disabled) {
+  background: var(--azul);
+  border-color: var(--azul);
+  transform: scale(1.06);
+}
+
+.home-page .home-cases-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.home-page .home-cases-arrow:focus-visible,
+.home-page .home-cases-dot:focus-visible {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 3px;
+}
+
+.home-cases-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.home-page .home-cases-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.home-page .home-cases-dot.is-active {
+  width: 24px;
+  background: var(--azul-claro);
+}
+
+/* ---------- RESPONSIVIDADE ---------- */
+
+/* tablet: 3 números por linha (2 linhas) */
+@media (max-width: 1179px) {
+  .home-cases-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 767px) {
-  .home-cases-carousel {
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas:
-      'stage stage stage'
-      'prev . next';
-    row-gap: 20px;
-  }
-
+/* foto e nome passam para cima do texto, lado a lado */
+@media (max-width: 800px) {
   .home-cases-slide {
     grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    border-radius: var(--raio);
+    gap: 18px;
+  }
+
+  .home-cases-person {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
   }
 
   .home-cases-photo {
-   width: 120px;
-   height: 120px;
+    width: 68px;
+    height: 68px;
+    border-width: 2px;
+  }
+}
+
+/* celular: 2 números por linha */
+@media (max-width: 560px) {
+  .home-cases-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-cases-quote {
+    padding-left: 14px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-cases-slide {
-    animation: none;
+  .home-cases-slide,
+  .home-cases-slide.is-active {
+    transition: none;
   }
 }
