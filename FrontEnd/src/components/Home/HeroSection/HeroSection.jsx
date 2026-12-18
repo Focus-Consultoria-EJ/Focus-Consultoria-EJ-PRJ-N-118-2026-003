@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import heroImage from '../../../assets/imagens/blog-featured.webp';
+import fotoTurma from '../../../assets/home/hero.webp';
 import './HeroSection.css';
 
 const ROTAS = { contato: '/contato', solucoes: '/solucoes' };
@@ -16,7 +17,7 @@ const REDES = [
     id: 'linkedin',
     rotulo: 'LinkedIn da Expand Jr.',
     href: 'https://www.linkedin.com/company/expandjr',
-    externo: true, 
+    externo: true,
   },
   {
     id: 'email',
@@ -81,33 +82,45 @@ export default function HeroSection() {
       />
       <div className="home-hero-overlay" aria-hidden="true" />
 
-      <div className="home-hero-content">
-        <span className="home-hero-eyebrow">Expand Jr · UFRJ</span>
-        <h1 id="home-hero-title" className="home-hero-title">
-          Estratégia Global e Consultoria em Relações Internacionais
-        </h1>
-        <p className="home-hero-text">
-          Do atendimento individual à gestão corporativa, levamos inteligência estratégica para demandas locais e globais.
-        </p>
-        <div className="home-hero-actions">
-          <Link className="home-hero-btn home-hero-btn--primario" to={ROTAS.contato}>Entre em contato</Link>
-          <Link className="home-hero-btn home-hero-btn--secundario" to={ROTAS.solucoes}>Nossos serviços</Link>
+      <div className="home-hero-inner">
+        <div className="home-hero-content">
+          <span className="home-hero-eyebrow">Expand Jr · UFRJ</span>
+          <h1 id="home-hero-title" className="home-hero-title">
+            Estratégia Global e Consultoria em <span className="home-hero-realce">Relações Internacionais</span>
+          </h1>
+          <p className="home-hero-text">
+            Do atendimento individual à gestão corporativa, levamos inteligência estratégica para demandas locais e globais.
+          </p>
+          <div className="home-hero-actions">
+            <Link className="home-hero-btn home-hero-btn--primario" to={ROTAS.contato}>Entre em contato</Link>
+            <Link className="home-hero-btn home-hero-btn--secundario" to={ROTAS.solucoes}>Nossos serviços</Link>
+          </div>
+
+          <ul className="home-hero-socials" aria-label="Redes sociais e contato">
+            {REDES.map((rede) => (
+              <li key={rede.id}>
+                <a
+                  className="home-hero-social"
+                  href={rede.href}
+                  aria-label={rede.rotulo}
+                  {...(rede.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {ICONES[rede.id]}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <ul className="home-hero-socials" aria-label="Redes sociais e contato">
-          {REDES.map((rede) => (
-            <li key={rede.id}>
-              <a
-                className="home-hero-social"
-                href={rede.href}
-                aria-label={rede.rotulo}
-                {...(rede.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              >
-                {ICONES[rede.id]}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <figure className="home-hero-foto">
+          <img
+            src={fotoTurma}
+            alt="Equipe da Expand Jr. reunida no prédio histórico da UFRJ, segurando a bandeira da empresa"
+            width="1600"
+            height="1200"
+            fetchPriority="high"
+          />
+        </figure>
       </div>
     </section>
   );

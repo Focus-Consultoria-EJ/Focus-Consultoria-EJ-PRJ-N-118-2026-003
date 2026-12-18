@@ -1,31 +1,17 @@
 /* ==========================================================
-   HERO — imagem de fundo + texto direto sobre a foto
-   Degradês com vários pontos de parada (curva suave) para não
-   aparecerem "faixas" nem cortes de cor.
+   HERO — imagem de fundo + texto à esquerda + foto da turma
+   num card arredondado à direita, com moldura azul deslocada
+   atrás (layout de referência).
    ========================================================== */
 
 .home-hero {
-  /* dissolve a base da foto no fundo da página, em curva suave */
-  --hero-fade: linear-gradient(
-    180deg,
-    #000 0%,
-    #000 50%,
-    rgba(0, 0, 0, 0.92) 58%,
-    rgba(0, 0, 0, 0.78) 66%,
-    rgba(0, 0, 0, 0.58) 75%,
-    rgba(0, 0, 0, 0.36) 84%,
-    rgba(0, 0, 0, 0.16) 92%,
-    rgba(0, 0, 0, 0.05) 97%,
-    transparent 100%
-  );
-
   position: relative;
   display: flex;
   align-items: center;
   min-height: calc(100vh - var(--home-header-h, 60px));
   min-height: calc(100svh - var(--home-header-h, 60px));
-  /* mantém o alinhamento com as demais seções */
-  padding: clamp(32px, 6vw, 72px) max(var(--gutter), calc((100% - 1200px) / 2 + var(--gutter)));
+  /* alinha o conteúdo com as demais seções */
+  padding: clamp(40px, 6vw, 80px) max(var(--gutter, 20px), calc((100% - 1200px) / 2 + var(--gutter, 20px)));
   overflow: hidden;
   color: #ffffff;
 }
@@ -39,73 +25,69 @@
   object-fit: cover;
 }
 
+/* a base da foto se dissolve no fundo azul da página (sem corte seco) */
 .home-hero-bg,
 .home-hero-overlay {
-  -webkit-mask-image: var(--hero-fade);
-  mask-image: var(--hero-fade);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%);
 }
 
-/* escurece onde fica o texto e vai clareando de forma gradual para a direita */
+/* escurece a foto de fundo: forte à esquerda (texto legível sem caixa)
+   e mais leve à direita, onde fica a foto da turma */
 .home-hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(
-      90deg,
-      rgba(9, 13, 38, 0.88) 0%,
-      rgba(10, 15, 42, 0.84) 25%,
-      rgba(12, 19, 50, 0.7) 42%,
-      rgba(14, 22, 58, 0.48) 58%,
-      rgba(15, 24, 62, 0.26) 74%,
-      rgba(15, 24, 62, 0.12) 88%,
-      rgba(15, 24, 62, 0.08) 100%
-    ),
-    /* leve tom azul no topo que se apaga antes do fim (não deixa faixa clara embaixo) */
-    linear-gradient(
-      180deg,
-      rgba(10, 132, 214, 0.14) 0%,
-      rgba(10, 132, 214, 0.06) 50%,
-      rgba(10, 132, 214, 0) 100%
-    );
+    linear-gradient(90deg, rgba(9, 13, 38, 0.88) 0%, rgba(12, 20, 54, 0.7) 45%, rgba(15, 22, 56, 0.42) 100%),
+    linear-gradient(180deg, rgba(10, 132, 214, 0.18) 0%, rgba(15, 22, 56, 0.3) 100%);
+}
+
+/* ---------- Grade: texto | foto ---------- */
+
+.home-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 5.5vw, 80px);
+  width: 100%;
 }
 
 .home-hero-content {
-  position: relative;
-  z-index: 2;
-  width: min(720px, 100%);
-  /* sem fundo, borda ou sombra: o bloco é totalmente transparente */
-  background: none;
+  min-width: 0;
 }
 
-/* "EXPAND JR. · UFRJ" em destaque */
 .home-hero-eyebrow {
   display: inline-block;
-  margin-bottom: clamp(14px, 2vw, 20px);
-  font-size: clamp(1.05rem, 2.3vw, 1.55rem);
+  margin-bottom: 18px;
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #ffffff;
-  text-shadow: 0 1px 14px rgba(7, 11, 32, 0.85);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .home-page .home-hero-title {
   color: #ffffff;
-  font-size: clamp(2rem, 6.2vw, 3.6rem);
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.02em;
-  text-shadow: 0 2px 6px rgba(7, 11, 32, 0.35), 0 4px 28px rgba(7, 11, 32, 0.7);
+  text-shadow: 0 2px 24px rgba(7, 11, 32, 0.45);
+}
+
+.home-hero-realce {
+  color: var(--azul-claro, #4db3ff);
 }
 
 .home-page .home-hero-text {
   max-width: 46ch;
   margin-top: clamp(16px, 2.5vw, 24px);
-  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 1px 4px rgba(7, 11, 32, 0.45), 0 2px 18px rgba(7, 11, 32, 0.85);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .home-hero-actions {
@@ -132,7 +114,7 @@
 }
 
 .home-page .home-hero-btn--primario {
-  background: var(--gradiente-botao);
+  background: var(--gradiente-botao, linear-gradient(135deg, #0a84d6, #2f5fe0));
   box-shadow: 0 8px 22px rgba(10, 132, 214, 0.45);
 }
 
@@ -142,27 +124,26 @@
 }
 
 .home-page .home-hero-btn--secundario {
-  background: rgba(9, 13, 38, 0.35);
-  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.35);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
 .home-page .home-hero-btn--secundario:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.18);
   transform: translateY(-2px);
 }
 
 .home-page .home-hero-btn:focus-visible {
-  outline: 3px solid var(--azul-claro);
+  outline: 3px solid var(--azul-claro, #4db3ff);
   outline-offset: 3px;
 }
 
-/* ---------- REDES SOCIAIS ---------- */
+/* ---------- Redes sociais ---------- */
 
 .home-hero-socials {
   display: flex;
-  align-items: center;
   gap: 12px;
   margin: clamp(20px, 3vw, 28px) 0 0;
   padding: 0;
@@ -170,49 +151,85 @@
 }
 
 .home-page .home-hero-social {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   width: 46px;
   height: 46px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
   color: #ffffff;
-  background: rgba(9, 13, 38, 0.35);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  background: rgba(255, 255, 255, 0.06);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .home-page .home-hero-social:hover {
-  background: var(--gradiente-botao);
-  border-color: transparent;
-  box-shadow: 0 8px 22px rgba(10, 132, 214, 0.45);
   transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
 }
 
 .home-page .home-hero-social:focus-visible {
-  outline: 3px solid var(--azul-claro);
+  outline: 3px solid var(--azul-claro, #4db3ff);
   outline-offset: 3px;
 }
 
-/* telas estreitas: o texto ocupa a largura toda, então o escurecimento
-   passa a ser uniforme em vez de só à esquerda */
-@media (max-width: 760px) {
+/* ---------- Foto da turma ---------- */
+
+.home-hero-foto {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  margin-bottom: clamp(14px, 2vw, 26px);
+  transform: translateX(clamp(18px, calc(50vw - 582px), 112px));
+}
+
+/* moldura azul deslocada atrás da foto */
+.home-hero-foto::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: calc(clamp(14px, 2vw, 26px) * -1);
+  bottom: calc(clamp(14px, 2vw, 26px) * -1);
+  width: 72%;
+  height: 72%;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--azul, #0a84d6), #2f5fe0);
+  box-shadow: 0 14px 40px rgba(10, 132, 214, 0.35);
+}
+
+.home-hero-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 60px rgba(7, 11, 32, 0.5);
+}
+
+/* ---------- Responsividade ---------- */
+
+@media (max-width: 900px) {
+  .home-hero {
+    align-items: flex-start;
+  }
+
+  .home-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(32px, 7vw, 48px);
+  }
+
+  .home-hero-foto {
+    width: min(100%, 620px);
+    transform: none;
+  }
+
+  /* com texto em cima da foto de fundo inteira, escurece de cima para baixo */
   .home-hero-overlay {
     background:
-      linear-gradient(
-        180deg,
-        rgba(9, 13, 38, 0.84) 0%,
-        rgba(10, 15, 42, 0.8) 50%,
-        rgba(11, 17, 46, 0.72) 100%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(10, 132, 214, 0.14) 0%,
-        rgba(10, 132, 214, 0.06) 50%,
-        rgba(10, 132, 214, 0) 100%
-      );
+      linear-gradient(180deg, rgba(9, 13, 38, 0.82) 0%, rgba(12, 20, 54, 0.66) 100%),
+      linear-gradient(180deg, rgba(10, 132, 214, 0.18) 0%, rgba(15, 22, 56, 0.3) 100%);
   }
 }
 
@@ -223,5 +240,22 @@
 
   .home-page .home-hero-btn {
     width: 100%;
+  }
+
+  .home-hero-foto img,
+  .home-hero-foto::before {
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .home-hero-btn,
+  .home-page .home-hero-social {
+    transition: none;
+  }
+
+  .home-page .home-hero-btn:hover,
+  .home-page .home-hero-social:hover {
+    transform: none;
   }
 }
