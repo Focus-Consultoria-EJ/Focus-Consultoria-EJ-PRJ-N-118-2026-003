@@ -180,7 +180,7 @@
   isolation: isolate;
   margin: 0;
   margin-bottom: clamp(14px, 2vw, 26px);
-  transform: translateX(clamp(18px, calc(50vw - 582px), 112px));
+  transform: translateX(calc(clamp(18px, calc(50vw - 582px), 112px) - 30px));
 }
 
 /* moldura azul deslocada atrás da foto */
