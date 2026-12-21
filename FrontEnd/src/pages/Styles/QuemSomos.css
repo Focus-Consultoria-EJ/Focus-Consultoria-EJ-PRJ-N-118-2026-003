@@ -29,6 +29,135 @@
   transform: translateY(-26px);
 }
 
+/* ------------------MVV------------------*/
+.mvv-painel {
+  padding: clamp(24px, 4vw, 48px);
+  background: var(--fundo-claro);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-hover);
+}
+
+.mvv-titulo {
+  color: var(--navy-escuro);
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.mvv-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(16px, 2.4vw, 28px);
+  margin-top: clamp(20px, 3vw, 32px);
+  align-items: stretch;
+}
+
+/* Esquerda: Missão e Visão */
+.mvv-esquerda {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.card-mvv {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 28px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--azul);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-mvv:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+.card-mvv h3 {
+  color: var(--navy-escuro);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.card-mvv p {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+  text-align: left;
+}
+
+/* Direita: Valores */
+.mvv-direita {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.valores-rotulo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul);
+}
+
+.cards-grid-valores {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(10px, 1.4vw, 16px);
+  counter-reset: valor;
+}
+
+.card-item-valores {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 16px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--azul);
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-item-valores::before {
+  counter-increment: valor;
+  content: '0' counter(valor);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--azul);
+}
+
+.card-item-valores:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+.card-item-valores h3 {
+  color: var(--navy-escuro);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.card-item-valores p{
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
 /* ---------- POR QUE ESCOLHER ---------- */
 
 .porque-painel {
@@ -207,6 +336,24 @@
 }
 
 @media (max-width: 640px) {
+
+  .card-mvv {
+    padding: 22px 20px;
+  }
+
+  .card-mvv h3 {
+    font-size: 1.25rem;
+  }
+
+  .card-mvv p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .card-item-valores {
+    padding: 12px 14px;
+  }
+  
   .cards-grid {
     grid-template-columns: 1fr;
   }
@@ -217,5 +364,11 @@
 
   .porque-painel {
     border-radius: var(--raio);
+  }
+}
+
+@media (max-width: 480px){
+  .mvv-layout {
+    grid-template-columns: 1fr;
   }
 }
