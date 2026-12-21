@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import heroImage from '../../../assets/imagens/blog-featured.webp';
-import fotoTurma from '../../../assets/home/hero.webp';
+import fotoTurma from '../../../assets/home/hero2.webp';
 import './HeroSection.css';
 
 const ROTAS = { contato: '/contato', solucoes: '/solucoes' };
