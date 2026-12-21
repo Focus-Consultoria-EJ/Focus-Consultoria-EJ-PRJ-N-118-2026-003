@@ -11,7 +11,7 @@ import clipBoardIcon from "../assets/icons/clipboard.svg";
 import fotoMariana from "../assets/cases/mariana.webp";
 import fotoAndre from "../assets/cases/andre.webp";
 import fotoEduardo from "../assets/cases/eduardo.webp";
-import imagemQS from "../assets/imagens/fotoQS.webp";
+import imagemQS from "../assets/imagens/fotoQS2.webp";
 import DepoimentoCard from '../components/DepoimentoCard/DepoimentoCard';
 import EssenciaSection from '../components/EssenciaSection/EssenciaSection.jsx';
 import PageMetadata from '../components/SEO/PageMetadata.jsx';

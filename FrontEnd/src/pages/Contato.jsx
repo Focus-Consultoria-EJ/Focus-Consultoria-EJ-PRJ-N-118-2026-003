@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { enviarContato } from '../services/ContatoService.js';
 import FundoAnimado from '../components/FundoAnimado/FundoAnimado';
-import fotoContato from '../assets/contato/contato-foto.webp';
+import fotoContato from '../assets/contato/contato-foto2.webp';
 import PageMetadata from '../components/SEO/PageMetadata.jsx';
 
 import './Styles/Tema.css';
